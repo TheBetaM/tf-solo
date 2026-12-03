@@ -1943,7 +1943,6 @@ maps_config
 		}
 		zi_murky
 		{
-			disabled 1
 			name "Murky"
 			modename "#Gametype_ZI"
 			thumbArt "maps/menu_thumb_zi_murky"
