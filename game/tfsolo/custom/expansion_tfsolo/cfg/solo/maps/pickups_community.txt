@@ -4570,6 +4570,145 @@ maps_config
 				}
 			}
 		}
+
+		pl_aridpass_event
+		{
+			pickups
+			{
+				cred1
+				{
+					pos "548 4660 348"
+				}
+				cred2
+				{
+					pos "-841 3231 268"
+				}
+				cred3
+				{
+					pos "1699 5083 480"
+				}
+				cred4
+				{
+					pos "3886 3138 208"
+				}
+				cred5
+				{
+					pos "1721 1262 196"
+				}
+			}
+		}
+		cp_holyhell
+		{
+			pickups
+			{
+				cred1
+				{
+					pos "1142 3082 234"
+				}
+				cred2
+				{
+					pos "1543 2220 300"
+				}
+				cred3
+				{
+					pos "126 386 236"
+				}
+				cred4
+				{
+					pos "492 -1423 114"
+				}
+				cred5
+				{
+					pos "-1258 -1780 -82"
+				}
+				cred6
+				{
+					pos "-1714 -4218 40"
+				}
+				cred7
+				{
+					pos "-1648 -2447 40"
+				}
+			}
+		}
+		koth_trainsawlaser
+		{
+			pickups
+			{
+				cred1
+				{
+					pos "-3270 -612 -42"
+				}
+				cred2
+				{
+					pos "-1714 29 314"
+				}
+				cred3
+				{
+					pos "0 2070 0"
+				}
+				cred4
+				{
+					pos "948 181 -46"
+				}
+				cred5
+				{
+					pos "1760 416 -130"
+				}
+			}
+		}
+		ctf_medi_evil
+		{
+			pickups
+			{
+				cred1
+				{
+					pos "364 -4 294"
+				}
+				cred2
+				{
+					pos "-1212 -1728 24"
+				}
+				cred3
+				{
+					pos "-2632 -1487 -110"
+				}
+				cred4
+				{
+					pos "-3474 -3990 78"
+				}
+				cred5
+				{
+					pos "-2208 -3596 270"
+				}
+			}
+		}
+		cp_wildcat_event
+		{
+			pickups
+			{
+				cred1
+				{
+					pos "303 -2112 304"
+				}
+				cred2
+				{
+					pos "-810 -59 38"
+				}
+				cred3
+				{
+					pos "4124 881 108"
+				}
+				cred4
+				{
+					pos "3789 -809 114"
+				}
+				cred5
+				{
+					pos "1088 742 50"
+				}
+			}
+		}
 		
 	}
 }

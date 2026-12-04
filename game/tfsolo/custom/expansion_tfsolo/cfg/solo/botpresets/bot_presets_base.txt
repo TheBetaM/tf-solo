@@ -411,6 +411,18 @@ bot_presets
 			"Bonk! Atomic Punch" {}
 		}
 	}
+	BatterUp
+	{
+		Name "Batter Up"
+		Class Scout
+		Items
+		{
+			"Batter's Jersey" {}
+			"Batter's Helmet" {}
+
+			"The Sandman" {}
+		}
+	}
 	
 	TankBuster
 	{
@@ -785,6 +797,16 @@ bot_presets
 		{
 			"Lieutenant's Cut" {}
 			"Inglorious Patriot" {}
+		}
+	}
+	Grenadier
+	{
+		Name "Grenadier"
+		Class Soldier
+		Items
+		{
+			"Grenadier's Goggles" {}
+			"General's Greatcoat" {}
 		}
 	}
 	
@@ -1694,6 +1716,17 @@ bot_presets
 			"The Deadliest Match" {}
 		}
 	}
+	Gunpowder
+	{
+		Name "Gunpowder"
+		Class Demoman
+		Items
+		{
+			"Gunpowder Grin" {}
+			"Vance's Vest" {}
+			"Cogwork Cargos" {}
+		}
+	}
 	
 	BigChief
 	{
@@ -2079,6 +2112,17 @@ bot_presets
 		{
 			"Tzar Athlete" {}
 			"Barbeque Bacon Britches" {}
+		}
+	}
+	Showdown
+	{
+		Name "Showdown"
+		Class HeavyWeapons
+		Items
+		{
+			"The Damage Dealer" {}
+			"High Caliber Earner" {}
+			"Showdown Slacks" {}
 		}
 	}
 	
@@ -2885,6 +2929,17 @@ bot_presets
 			"Surgical Shroud" {}
 		}
 	}
+	YeOldeMedic
+	{
+		Name "Ye Olde Medic"
+		Class Medic
+		Items
+		{
+			"Crown of the Ye Olde Kingdom" {}
+			"Scaled Surcoat" {}
+			"Twain Tassets" {}
+		}
+	}
 	
 	Snaggletooth
 	{
@@ -3323,6 +3378,17 @@ bot_presets
 			"Beachcomber's Brim" {}
 		}
 	}
+	RoughRider
+	{
+		Name "Rough Rider"
+		Class Sniper
+		Items
+		{
+			"Wayward Wrap" {}
+			"Rough Rider" {}
+			"Hell-Bent Leather" {}
+		}
+	}
 	
 	Saharan
 	{
@@ -3683,6 +3749,16 @@ bot_presets
 		{
 			"Delusions of Grandeur" {}
 			"Unruly Ruler" {}
+		}
+	}
+	Desperado
+	{
+		Name "Desperado"
+		Class Spy
+		Items
+		{
+			"Bounty Hunter's Brim" {}
+			"Desperado Disguise" {}
 		}
 	}
 	

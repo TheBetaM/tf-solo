@@ -142,6 +142,16 @@ bot_presets
 			"The Baphomet Trotters" {}
 		}
 	}
+	SkeletonCrewmate
+	{
+		Name "Skeleton Crewmate"
+		Class Scout
+		Items
+		{
+			"Skeleton Crew" {}
+			"Bone Chiller" {}
+		}
+	}
 	
 	TinSoldier
 	{
@@ -887,6 +897,25 @@ bot_presets
 			"Pyromantic Plumage" {}
 		}
 	}
+	TerrifyingLaugh
+	{
+		Name "Terrifying Laugh"
+		Class Pyro
+		Items
+		{
+			"Clowning Cowl" {}
+			"Clown's Cover-Up" {}
+		}
+	}
+	TwoFaced
+	{
+		Name "Two-Faced"
+		Class Pyro
+		Items
+		{
+			"Two Faced Terror" {}
+		}
+	}
 	
 	HighlandHound
 	{
@@ -1067,6 +1096,15 @@ bot_presets
 		Items
 		{
 			"Fused Plates" {}
+		}
+	}
+	RoyalRemains
+	{
+		Name "Royal Remains"
+		Class Demoman
+		Items
+		{
+			"Royal Remains" {}
 		}
 	}
 	
@@ -1347,6 +1385,15 @@ bot_presets
 		Items
 		{
 			"The Hook, Line, and Thinker" {}
+		}
+	}
+	MinedMind
+	{
+		Name "Mined Mind"
+		Class Engineer
+		Items
+		{
+			"Mined Mind" {}
 		}
 	}
 	
