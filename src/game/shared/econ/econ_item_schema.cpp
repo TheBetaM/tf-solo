@@ -4297,6 +4297,7 @@ void CEconItemSchema::Reset( void )
 	m_mapItems.PurgeAndDeleteElements();
 	m_mapItems.Purge();
 	m_mapItemsName.Purge();
+	m_mapItemsName.Purge();
 	m_mapRarities.Purge();
 	m_mapQualities.Purge();
 	m_mapItemsSorted.Purge();
@@ -6433,7 +6434,7 @@ void CEconItemSchema::ItemTesting_CreateTestDefinition( int iCloneFromItemDef, i
 	int nMapIndex = m_mapItems.Find( iNewDef );
 	if ( !m_mapItems.IsValidIndex( nMapIndex ) )
 	{
-		CEconItemDefinition* pItemDef = CreateEconItemDefinition();
+		CEconItemDefinition* pItemDef = CreateEconItemDefinition() ;
 		nMapIndex = m_mapItems.Insert( iNewDef, pItemDef );
 		m_mapItemsSorted.Insert( iNewDef, m_mapItems[nMapIndex] );
 		m_mapItemsName.Insert( pItemDef->GetDefinitionName(), pItemDef );
@@ -6748,7 +6749,7 @@ const CEconItemDefinition *CEconItemSchema::GetItemDefinition( int iItemIndex ) 
 CEconItemDefinition *CEconItemSchema::GetItemDefinitionByName( const char *pszDefName )
 {
 	int nIndex = m_mapItemsName.Find( pszDefName );
-	if (nIndex != m_mapItemsName.InvalidIndex())
+	if ( nIndex != m_mapItemsName.InvalidIndex() )
 		return m_mapItemsName[nIndex];
 	return NULL;
 }
@@ -6917,7 +6918,7 @@ bool CEconItemSchema::SetupPreviewItemDefinition( KeyValues *pKV )
 	}
 	else
 	{
-		pItemDef = m_mapItems[nMapIndex];
+		pItemDef = m_mapItems[ nMapIndex ];
 	}
 	return pItemDef->BInitFromKV( pKV );
 }
