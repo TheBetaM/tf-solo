@@ -3657,7 +3657,7 @@ maps_config
 				ad 1
 				cp 1
 				cp_count 2
-				theme_indusrial 1
+				theme_industrial 1
 			}
 		}
 		workshop_3472398119
@@ -7774,16 +7774,6 @@ maps_config
 				theme_pyroland 1
 			}
 		}
-		workshop_3599730332
-		{
-			name "Permafrost"
-			modename "#Gametype_Escort"
-			tags
-			{
-				pl 1
-				theme_snow 1
-			}
-		}
 		workshop_3599991981
 		{
 			name "Snowdust"
@@ -8572,14 +8562,225 @@ maps_config
 		}
 		workshop_3801180194
 		{
-			name "Coaxel"
+			name "Coavel"
 			modename "#Gametype_Arena"
 			tags
 			{
 				arena 1
+				cp_count 1
 				flag_count 2
 				symm 1
 				theme_industrial 1
+			}
+		}
+		workshop_3805499662
+		{
+			name "Psydshow"
+			modename "#Gametype_CTF"
+			tags
+			{
+				ctf 1
+				flag_count 2
+				flag_invade 1
+				symm 1
+				theme_hallow 1
+				upgrades 1
+			}
+		}
+		workshop_3821140534
+		{
+			name "Serpalis"
+			modename "#Gametype_CTF"
+			tags
+			{
+				ctf 1
+				flag_count 2
+				symm 1
+				theme_desert 1
+			}
+		}
+		workshop_3821622009
+		{
+			name "Snowy Werner"
+			modename "#Gametype_AttackDefense"
+			tags
+			{
+				ad 1
+				cp 1
+				cp_count 3
+				theme_snow 1
+			}
+		}
+		workshop_3828174534
+		{
+			name "Cliffside"
+			modename "#Gametype_Escort"
+			tags
+			{
+				pl 1
+				theme_snow 1
+			}
+		}
+		workshop_3829241505
+		{
+			name "Tasmania"
+			modename "#Gametype_Koth"
+			tags
+			{
+				koth 1
+				cp_count 1
+				symm 1
+				theme_desert 1
+			}
+		}
+		workshop_3830221012
+		{
+			name "Alberta"
+			modename "#Gametype_EscortRace"
+			tags
+			{
+				plr 1
+				symm 1
+				theme_snow 1
+			}
+		}
+		workshop_3830222775
+		{
+			name "Artesian"
+			modename "#Gametype_EscortRace"
+			tags
+			{
+				plr 1
+				symm 1
+				theme_snow 1
+			}
+		}
+		workshop_3830846143
+		{
+			name "Priory"
+			modename "#Gametype_Koth"
+			tags
+			{
+				koth 1
+				cp_count 1
+				symm 1
+				theme_snow 1
+			}
+		}
+		workshop_3831523158
+		{
+			name "Countdown"
+			modename "#Gametype_Escort"
+			tags
+			{
+				pl 1
+				theme_snow 1
+			}
+		}
+		workshop_3837607061
+		{
+			name "Northbridge"
+			modename "#Gametype_Escort"
+			tags
+			{
+				pl 1
+				theme_snow 1
+			}
+		}
+		workshop_3838122698
+		{
+			name "Highline"
+			modename "#Gametype_Escort"
+			tags
+			{
+				pl 1
+				theme_snow 1
+			}
+		}
+		workshop_3838699377
+		{
+			name "Haven"
+			modename "#Gametype_Koth"
+			tags
+			{
+				koth 1
+				cp_count 1
+				symm 1
+				theme_city 1
+			}
+		}
+		workshop_3841684007
+		{
+			name "Brackish"
+			modename "#Gametype_Koth"
+			tags
+			{
+				koth 1
+				cp_count 1
+				symm 1
+				theme_coast 1
+			}
+		}
+		workshop_3846196536
+		{
+			name "Rusted"
+			modename "#Gametype_Koth"
+			tags
+			{
+				koth 1
+				cp_count 1
+				symm 1
+				theme_industrial 1
+			}
+		}
+		workshop_3846407367
+		{
+			name "Snowynight"
+			modename "#Gametype_Koth"
+			tags
+			{
+				koth 1
+				cp_count 1
+				symm 1
+				theme_snow 1
+			}
+		}
+		workshop_3846680449
+		{
+			name "Templar"
+			modename "#Gametype_Koth"
+			tags
+			{
+				koth 1
+				mdv 1
+				cp_count 1
+				symm 1
+				theme_mayann 1
+			}
+		}
+		workshop_3847632559
+		{
+			name "Sidetrack"
+			modename "#Gametype_Koth"
+			tags
+			{
+				koth 1
+				cp_count 1
+				symm 1
+				theme_alpine 1
+			}
+		}
+		workshop_3852866869
+		{
+			name "Icebreaker"
+			modename "#Gametype_AttackDefense"
+			tags
+			{
+				ad 1
+				cp 1
+				cp_count 2
+				stages 3
+				theme_snow 1
 			}
 		}
 		

@@ -6452,4 +6452,97 @@ armory_config
 	{
 		Cost 100
 	}
+	"Captain Kringle"
+	{
+		Cost 100
+	}
+	"Heartburn"
+	{
+		Cost 100
+	}
+	"Knight's Oath"
+	{
+		Cost 100
+	}
+	"Permafrost Parka"
+	{
+		Cost 100
+	}
+	"The Super Baller"
+	{
+		Cost 100
+	}
+	"Chimney Kickers"
+	{
+		Cost 100
+	}
+	"Enginear Warmers"
+	{
+		Cost 100
+	}
+	"Woodsman"
+	{
+		Cost 100
+	}
+	"Frostbiters"
+	{
+		Cost 100
+	}
+	"Frosty Frontliner"
+	{
+		Cost 100
+	}
+	"Boston Blitz Kit"
+	{
+		Cost 100
+	}
+	"Nimble Runagate"
+	{
+		Cost 100
+	}
+	"The Butcher"
+	{
+		Cost 100
+	}
+	"Jolly Jacket"
+	{
+		Cost 100
+	}
+	"Level Two Insulation"
+	{
+		Cost 100
+	}
+	"Lumberslacks"
+	{
+		Cost 100
+	}
+	"Snowstorm Scorcher"
+	{
+		Cost 100
+	}
+	"Tundra Trousers"
+	{
+		Cost 100
+	}
+	"Gridiron Gunner"
+	{
+		Cost 100
+	}
+	"Patriots Legacy"
+	{
+		Cost 100
+	}
+	"Bomber Commander"
+	{
+		Cost 100
+	}
+	"Snitch's Stitches"
+	{
+		Cost 100
+	}
+	"Quack's Rags"
+	{
+		Cost 100
+	}
+
 }

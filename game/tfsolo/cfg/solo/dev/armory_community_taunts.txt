@@ -384,4 +384,16 @@ armory_config
 	{
 		Cost 100
 	}
+	"Taunt: No Sweat!"
+	{
+		Cost 100
+	}
+	"Taunt: Tex Support"
+	{
+		Cost 100
+	}
+	"Taunt: Get Well Soon"
+	{
+		Cost 100
+	}
 }

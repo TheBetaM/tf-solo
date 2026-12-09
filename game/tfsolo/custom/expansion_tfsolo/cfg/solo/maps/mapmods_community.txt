@@ -548,5 +548,21 @@ maps_config
 				}
 			}
 		}
+		koth_fjord
+		{
+			tags
+			{
+				allow_arena 1
+				allow_pd 1
+			}
+		}
+		koth_databank_snowy
+		{
+			tags
+			{
+				allow_arena 1
+				allow_pd 1
+			}
+		}
 	}
 }

@@ -2476,6 +2476,74 @@ maps_config
 				theme_hallow 1
 			}
 		}
+
+		pl_permafrost
+		{
+			name "Permafrost"
+			modename "#Gametype_Escort"
+			thumbArt "maps/menu_thumb_pl_permafrost"
+			photosArt "maps/menu_photos_pl_permafrost"
+			tags
+			{
+				pl 1
+				theme_snow 1
+			}
+		}
+		pl_sawtooth
+		{
+			name "Sawtooth"
+			modename "#Gametype_Escort"
+			thumbArt "maps/menu_thumb_pl_sawtooth"
+			photosArt "maps/menu_photos_pl_sawtooth"
+			tags
+			{
+				pl 1
+				theme_alpine 1
+			}
+		}
+		cp_outpost
+		{
+			name "Outpost"
+			modename "#Gametype_AttackDefense"
+			thumbArt "maps/menu_thumb_cp_outpost"
+			photosArt "maps/menu_photos_cp_outpost"
+			tags
+			{
+				ad 1
+				cp 1
+				cp_count 3
+				theme_snow 1
+			}
+		}
+		koth_fjord
+		{
+			name "Fjord"
+			modename "#Gametype_Koth"
+			thumbArt "maps/menu_thumb_koth_fjord"
+			photosArt "maps/menu_photos_koth_fjord"
+			tags
+			{
+				koth 1
+				cp_count 1
+				symm 1
+				theme_snow 1
+			}
+		}
+		koth_databank_snowy
+		{
+			name "Snowbank"
+			modename "#Gametype_Koth"
+			thumbArt "maps/menu_thumb_koth_databank_snowy"
+			photosArt "maps/menu_photos_koth_databank_snowy"
+			tags
+			{
+				koth 1
+				cp_count 1
+				symm 1
+				theme_industrial 1
+				theme_snow 1
+			}
+		}
 		
 	}
 }

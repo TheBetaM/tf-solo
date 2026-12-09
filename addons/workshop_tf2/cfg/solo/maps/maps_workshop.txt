@@ -984,18 +984,6 @@ maps_config
 				vscript 1
 			}
 		}
-		workshop_3364324332
-		{
-			name "Fjord"
-			modename "#Gametype_Koth"
-			tags
-			{
-				koth 1
-				cp_count 1
-				symm 1
-				theme_snow 1
-			}
-		}
 		workshop_3472398119
 		{
 			name "Idol"
@@ -1350,18 +1338,6 @@ maps_config
 				theme_industrial 1
 			}
 		}
-		workshop_3719980540
-		{
-			name "Databank"
-			modename "#Gametype_Koth"
-			tags
-			{
-				koth 1
-				cp_count 1
-				symm 1
-				theme_industrial 1
-			}
-		}
 		workshop_3724266231
 		{
 			name "MannStreet"
@@ -1436,6 +1412,45 @@ maps_config
 				theme_desert 1
 				theme_city 1
 				vscript 1
+			}
+		}
+		workshop_3801180194
+		{
+			name "Coavel"
+			modename "#Gametype_Arena"
+			tags
+			{
+				arena 1
+				cp_count 1
+				flag_count 2
+				symm 1
+				theme_industrial 1
+			}
+		}
+		workshop_3805499662
+		{
+			name "Psydshow"
+			modename "#Gametype_CTF"
+			tags
+			{
+				ctf 1
+				flag_count 2
+				flag_invade 1
+				symm 1
+				theme_hallow 1
+				upgrades 1
+			}
+		}
+		workshop_3838699377
+		{
+			name "Haven"
+			modename "#Gametype_Koth"
+			tags
+			{
+				koth 1
+				cp_count 1
+				symm 1
+				theme_city 1
 			}
 		}
 		
