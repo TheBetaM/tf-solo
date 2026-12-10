@@ -276,6 +276,11 @@ RecvProp RecvPropDataTable(
 	ret.SetDataTableProxyFn( varProxy );
 	ret.SetDataTable( pTable );
 
+	if ( varProxy == DataTableRecvProxy_StaticDataTable && offset == 0 )
+	{
+		ret.m_Flags |= (1<<17);
+	}
+
 	return ret;
 }
 

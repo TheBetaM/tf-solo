@@ -15942,7 +15942,7 @@ void CTFGameRules::ClientCommandKeyValues( edict_t *pEntity, KeyValues *pKeyValu
 	if ( !pTFPlayer )
 		return;
 
-	char const *pszCommand = pKeyValues->GetString( "id" );
+	char const *pszCommand = pKeyValues->GetName();
 	if ( pszCommand && pszCommand[0] )
 	{
 		if ( FStrEq( pszCommand, "ScriptTable" ) )
