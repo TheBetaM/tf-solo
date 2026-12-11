@@ -4709,6 +4709,137 @@ maps_config
 				}
 			}
 		}
+
+		pl_permafrost
+		{
+			pickups
+			{
+				cred1
+				{
+					pos "-965 -5051 -584"
+				}
+				cred2
+				{
+					pos "1091 -3616 -296"
+				}
+				cred3
+				{
+					pos "1476 3136 256"
+				}
+				cred4
+				{
+					pos "-686 5031 380"
+				}
+				cred5
+				{
+					pos "1122 3284 72"
+				}
+			}
+		}
+		pl_sawtooth
+		{
+			pickups
+			{
+				cred1
+				{
+					pos "4291 1575 -86"
+				}
+				cred2
+				{
+					pos "-541 -686 -28"
+				}
+				cred3
+				{
+					pos "2136 6222 38"
+				}
+				cred4
+				{
+					pos "-832 4658 -90"
+				}
+				cred5
+				{
+					pos "-800 2622 -90"
+				}
+			}
+		}
+		cp_outpost
+		{
+			pickups
+			{
+				cred1
+				{
+					pos "-2462 2904 225"
+				}
+				cred2
+				{
+					pos "-564 -84 386"
+				}
+				cred3
+				{
+					pos "-124 -2212 308"
+				}
+				cred4
+				{
+					pos "552 -5956 -47"
+				}
+				cred5
+				{
+					pos "-1554 -5486 -130"
+				}
+			}
+		}
+		koth_fjord
+		{
+			pickups
+			{
+				cred1
+				{
+					pos "-619 -1141 -216"
+				}
+				cred2
+				{
+					pos "-372 1175 -224"
+				}
+				cred3
+				{
+					pos "0 -175 -13"
+				}
+				cred4
+				{
+					pos "1185 1045 -214"
+				}
+				cred5
+				{
+					pos "924 -1152 -226"
+				}
+			}
+		}
+		koth_databank_snowy
+		{
+			pickups
+			{
+				cred1
+				{
+					pos "2635 -555 192"
+				}
+				cred2
+				{
+					pos "791 -1050 36"
+				}
+				cred3
+				{
+					pos "0 540 360"
+				}
+				cred4
+				{
+					pos "-2430 -57 176"
+				}
+				cred5
+				{
+					pos "-725 -833 280"
+				}
+			}
+		}
 		
 	}
 }

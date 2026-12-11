@@ -423,6 +423,17 @@ bot_presets
 			"The Sandman" {}
 		}
 	}
+	BostonBlitz
+	{
+		Name "Boston Blitz"
+		Class Scout
+		Items
+		{
+			"Boston Blitz Kit" {}
+			"Gridiron Gunner" {}
+			"The Super Baller" {}
+		}
+	}
 	
 	TankBuster
 	{
@@ -1727,6 +1738,15 @@ bot_presets
 			"Cogwork Cargos" {}
 		}
 	}
+	Knighted
+	{
+		Name "Knighted"
+		Class Demoman
+		Items
+		{
+			"Knight's Oath" {}
+		}
+	}
 	
 	BigChief
 	{
@@ -2123,6 +2143,16 @@ bot_presets
 			"The Damage Dealer" {}
 			"High Caliber Earner" {}
 			"Showdown Slacks" {}
+		}
+	}
+	WoodsmanHeavy
+	{
+		Name "Woodsmann"
+		Class HeavyWeapons
+		Items
+		{
+			"Woodsman" {}
+			"Lumberslacks" {}
 		}
 	}
 	
@@ -2938,6 +2968,16 @@ bot_presets
 			"Crown of the Ye Olde Kingdom" {}
 			"Scaled Surcoat" {}
 			"Twain Tassets" {}
+		}
+	}
+	Butcher
+	{
+		Name "Butcher"
+		Class Medic
+		Items
+		{
+			"The Butcher" {}
+			"Quack's Rags" {}
 		}
 	}
 	

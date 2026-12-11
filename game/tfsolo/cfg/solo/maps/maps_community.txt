@@ -2444,6 +2444,7 @@ maps_config
 				koth 1
 				cp_count 1
 				symm 1
+				vscript 1
 				theme_hallow 1
 			}
 		}
@@ -2459,6 +2460,7 @@ maps_config
 				ctf 1
 				flag_count 2
 				symm 1
+				vscript 1
 				theme_hallow 1
 			}
 		}
@@ -2473,6 +2475,7 @@ maps_config
 				ad 1
 				cp 1
 				cp_count 2
+				vscript 1
 				theme_hallow 1
 			}
 		}
@@ -2526,6 +2529,7 @@ maps_config
 				koth 1
 				cp_count 1
 				symm 1
+				vscript 1
 				theme_snow 1
 			}
 		}
@@ -2540,7 +2544,6 @@ maps_config
 				koth 1
 				cp_count 1
 				symm 1
-				theme_industrial 1
 				theme_snow 1
 			}
 		}

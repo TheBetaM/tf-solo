@@ -264,6 +264,27 @@ bot_presets
 			"Scrooge McCrocket" {}
 		}
 	}
+	BomberCommander
+	{
+		Name "Bomber Commander"
+		Class Soldier
+		Items
+		{
+			"Bomber Commander" {}
+			"Patriots Legacy" {}
+		}
+	}
+	CaptainKringle
+	{
+		Name "Captain Kringle"
+		Class Soldier
+		Items
+		{
+			"Captain Kringle" {}
+			"Chimney Kickers" {}
+			"Jolly Jacket" {}
+		}
+	}
 	
 	SubZero
 	{
@@ -385,6 +406,25 @@ bot_presets
 		Items
 		{
 			"Elf Ignition" {}
+		}
+	}
+	Heartburn
+	{
+		Name "Heartburn"
+		Class Pyro
+		Items
+		{
+			"Heartburn" {}
+		}
+	}
+	Snowstorm
+	{
+		Name "Snowstorm"
+		Class Pyro
+		Items
+		{
+			"Frostbiters" {}
+			"Snowstorm Scorcher" {}
 		}
 	}
 	
@@ -665,6 +705,16 @@ bot_presets
 			"Alpine Apparel" {}
 		}
 	}
+	DoubleInsulated
+	{
+		Name "Double Insulated"
+		Class Engineer
+		Items
+		{
+			"Enginear Warmers" {}
+			"Level Two Insulation" {}
+		}
+	}
 	
 	Mantel
 	{
@@ -845,6 +895,17 @@ bot_presets
 			"Sydney Shearling" {}
 		}
 	}
+	Permafrost
+	{
+		Name "Permafrost"
+		Class Sniper
+		Items
+		{
+			"Frosty Frontliner" {}
+			"Permafrost Parka" {}
+			"Tundra Trousers" {}
+		}
+	}
 	
 	Puffy
 	{
@@ -905,6 +966,16 @@ bot_presets
 		Items
 		{
 			"Gnome Dome" {}
+		}
+	}
+	Snitch
+	{
+		Name "Snitch"
+		Class Spy
+		Items
+		{
+			"Nimble Runagate" {}
+			"Snitch's Stitches" {}
 		}
 	}
 	
