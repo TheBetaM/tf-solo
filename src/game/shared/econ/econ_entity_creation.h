@@ -31,6 +31,7 @@ public:
 
 	// Generate a random item matching the specified definition index
 	CBaseEntity *GenerateItemFromDefIndex( int iDefIndex, const Vector &vecOrigin, const QAngle &vecAngles );
+	CBaseEntity *GenerateItemFromDefIndexForPlayerClass( int iDefIndex, const Vector &vecOrigin, const QAngle &vecAngles, const char* pszOverrideClassName, int classNum );
 
 	// Generate an item from the specified item data
 	CBaseEntity *GenerateItemFromScriptData( const CEconItemView *pData, const Vector &vecOrigin, const QAngle &vecAngles, const char *pszOverrideClassName );

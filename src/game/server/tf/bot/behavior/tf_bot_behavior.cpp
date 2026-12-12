@@ -574,22 +574,46 @@ EventDesiredResult< CTFBot > CTFBotMainAction::OnOtherKilled( CTFBot *me, CBaseC
 			m_nextDisguise = playerVictim->GetPlayerClass()->GetClassIndex();
 		}
 
-		if ( !ToTFPlayer( victim )->IsBot() && me->IsEnemy( victim ) && me->IsSelf( info.GetAttacker() ) )
+		if ( TFGameRules()->IsMannVsMachineMode() )
 		{
-			bool isTaunting = !me->HasTheFlag() && RandomFloat( 0.0f, 100.0f ) <= tf_bot_taunt_victim_chance.GetFloat();
-
-			if ( TFGameRules()->IsMannVsMachineMode() && me->IsMiniBoss() )
+			if ( me->GetTeamNumber() != TF_TEAM_PVE_DEFENDERS )
 			{
-				// Bosses don't taunt puny humans
-				isTaunting = false;
-			}
+				if ( !ToTFPlayer( victim )->IsBot() && me->IsEnemy( victim ) && me->IsSelf( info.GetAttacker() ) )
+				{
+					bool isTaunting = !me->HasTheFlag() && RandomFloat( 0.0f, 100.0f ) <= tf_bot_taunt_victim_chance.GetFloat();
 
-			if ( isTaunting )
-			{
-				// we just killed a human - taunt!
-				return TrySuspendFor( new CTFBotTaunt, RESULT_IMPORTANT, "Taunting our victim" );
+					if ( me->IsMiniBoss() )
+					{
+						// Bosses don't taunt puny humans
+						isTaunting = false;
+					}
+
+					if ( isTaunting )
+					{
+						// we just killed a human - taunt!
+						return TrySuspendFor( new CTFBotTaunt, RESULT_IMPORTANT, "Taunting our victim" );
+					}
+				}
 			}
 		}
+		else
+		{
+			if ( me->IsEnemy( victim ) && me->IsSelf( info.GetAttacker() ) )
+			{
+				bool isTaunting = !me->HasTheFlag() && RandomFloat( 0.0f, 100.0f ) <= tf_bot_taunt_victim_chance.GetFloat();
+				if ( isTaunting && ( ToTFPlayer( victim )->IsBot() && me->IsInCombat() ) )
+				{
+					isTaunting = false;
+				}
+
+				if ( isTaunting )
+				{
+					// we just killed someone - taunt!
+					return TrySuspendFor( new CTFBotTaunt, RESULT_IMPORTANT, "Taunting our victim" );
+				}
+			}
+		}
+		
 	}
 
 	// if we saw a friend killed by a sentry, kill the sentry

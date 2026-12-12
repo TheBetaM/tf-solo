@@ -1471,17 +1471,6 @@ maps_config
 				theme_desert 1
 			}
 		}
-		workshop_1231287299
-		{
-			name "Coastrock"
-			modename "#Gametype_MVM"
-			tags
-			{
-				mvm 1
-				flag_count 1
-				theme_coast 1
-			}
-		}
 		workshop_1238849347
 		{
 			name "Shoreleave"
@@ -5420,18 +5409,6 @@ maps_config
 				mvm 1
 				flag_count 1
 				theme_industrial 1
-			}
-		}
-		workshop_1094987903
-		{
-			name "Sequoia"
-			modename "#Gametype_MVM"
-			tags
-			{
-				mvm 1
-				flag_count 1
-				cp_count 1
-				theme_forest 1
 			}
 		}
 		workshop_1119096775

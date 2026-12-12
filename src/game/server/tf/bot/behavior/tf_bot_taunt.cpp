@@ -13,7 +13,14 @@
 ActionResult< CTFBot >	CTFBotTaunt::OnStart( CTFBot *me, Action< CTFBot > *priorAction )
 {
 	// wait a short random time so entire mob doesn't taunt in unison
-	m_tauntTimer.Start( RandomFloat( 0, 1.0f ) );
+	if ( TFGameRules()->IsMannVsMachineMode() && me->GetTeamNumber() != TF_TEAM_PVE_DEFENDERS )
+	{
+		m_tauntTimer.Start( RandomFloat( 0, 1.0f ) );
+	}
+	else
+	{
+		m_tauntTimer.Start( RandomFloat( 0, 1.5f ) );
+	}
 	m_didTaunt = false;
 
 	return Continue();
@@ -40,7 +47,16 @@ ActionResult< CTFBot > CTFBotTaunt::Update( CTFBot *me, float interval )
 		}
 		else
 		{
-			me->HandleTauntCommand();
+			if ( me->GetPresetTauntItemDefID() > 0 )
+			{
+				CEconItemView pTauntItem;
+				pTauntItem.Init( me->GetPresetTauntItemDefID(), AE_UNIQUE, AE_USE_SCRIPT_VALUE, true );
+				me->PlayTauntSceneFromItem( &pTauntItem );
+			}
+			else
+			{
+				me->HandleTauntCommand();
+			}
 			// Start a timer to end our taunt in case we're still going after awhile
 			m_tauntEndTimer.Start( RandomFloat( 3.f, 5.f ) );	
 			

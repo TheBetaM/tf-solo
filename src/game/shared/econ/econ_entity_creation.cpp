@@ -56,6 +56,11 @@ CBaseEntity *CItemGeneration::GenerateItemFromDefIndex( int iDefIndex, const Vec
 	return SpawnItem( iDefIndex, vecOrigin, vecAngles, 1, AE_UNIQUE, NULL );
 }
 
+CBaseEntity *CItemGeneration::GenerateItemFromDefIndexForPlayerClass( int iDefIndex, const Vector &vecOrigin, const QAngle &vecAngles, const char* pszOverrideClassName, int classNum )
+{
+	return SpawnItem( iDefIndex, vecOrigin, vecAngles, 1, AE_UNIQUE, pszOverrideClassName, classNum );
+}
+
 //-----------------------------------------------------------------------------
 // Purpose: Generate an item from the specified item data
 //-----------------------------------------------------------------------------

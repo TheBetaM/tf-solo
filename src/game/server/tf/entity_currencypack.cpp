@@ -221,8 +221,13 @@ void CCurrencyPack::ComeToRest( void )
 		CTriggerHurt *pTrigger = static_cast<CTriggerHurt*>( ITriggerHurtAutoList::AutoList()[i] );
 		if ( !pTrigger->m_bDisabled )
 		{
-			ForceCollect();
-			return;
+			Vector vecMins, vecMaxs;
+			pTrigger->GetCollideable()->WorldSpaceSurroundingBounds( &vecMins, &vecMaxs );
+			if ( IsPointInBox( GetCollideable()->GetCollisionOrigin(), vecMins, vecMaxs ) )
+			{
+				ForceCollect();
+				return;
+			}
 		}
 	}
 
@@ -230,7 +235,9 @@ void CCurrencyPack::ComeToRest( void )
 	for ( int i = 0; i < IFuncRespawnRoomAutoList::AutoList().Count(); i++ )
 	{
 		CFuncRespawnRoom *pRespawnRoom = static_cast<CFuncRespawnRoom *>( IFuncRespawnRoomAutoList::AutoList()[ i ] );
-		if ( pRespawnRoom->PointIsWithin( GetAbsOrigin() ) )
+		Vector vecMins, vecMaxs;
+		pRespawnRoom->GetCollideable()->WorldSpaceSurroundingBounds( &vecMins, &vecMaxs );
+		if ( IsPointInBox( GetCollideable()->GetCollisionOrigin(), vecMins, vecMaxs ) )
 		{
 			ForceCollect();
 			return;

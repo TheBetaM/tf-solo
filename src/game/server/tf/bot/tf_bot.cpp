@@ -1404,6 +1404,7 @@ CTFBot::CTFBot()
 	m_fModelScaleOverride = -1.0f;
 	m_maxVisionRangeOverride = -1.0f;
 	m_squadFormationError = 0.0f;
+	m_iBotPresetTaunt = -1;
 
 	m_hFollowingFlagTarget = NULL;
 	m_bHasUpgradedAfterSpawn = false;
@@ -3744,6 +3745,12 @@ bool CTFBot::EquipRequiredWeapon( void )
 		return true;
 	}
 
+	CBaseCombatWeapon *pWeapon = GetActiveTFWeapon();
+	if ( !pWeapon || !Weapon_CanSwitchTo( pWeapon ) )
+	{
+		SwitchToNextBestWeapon( pWeapon );
+	}
+
 	return false;
 }
 
@@ -6025,14 +6032,14 @@ void CTFBot::AddItem( const char* pszItemName )
 
 void CTFBot::AddItemBulk(const char* pszItemName)
 {
+	int iClass = GetPlayerClass()->GetClassIndex();
 	auto def = GetItemSchema()->GetItemDefinitionByName(pszItemName);
-	CBaseEntity* pItem = ItemGeneration()->GenerateItemFromDefIndex(def->GetDefinitionIndex(), WorldSpaceCenter(), vec3_angle);
+	CBaseEntity* pItem = ItemGeneration()->GenerateItemFromDefIndexForPlayerClass(def->GetDefinitionIndex(), WorldSpaceCenter(), vec3_angle, NULL, iClass);
 	if (pItem)
 	{
 		CEconItemView* pScriptItem = static_cast<CBaseCombatWeapon*>(pItem)->GetAttributeContainer()->GetItem();
 
 		// If we already have an item in that slot, remove it
-		int iClass = GetPlayerClass()->GetClassIndex();
 		int iSlot = pScriptItem->GetStaticData()->GetLoadoutSlot(iClass);
 		equip_region_mask_t unNewItemRegionMask = pScriptItem->GetItemDefinition() ? pScriptItem->GetItemDefinition()->GetEquipRegionConflictMask() : 0;
 
@@ -6360,6 +6367,26 @@ void CTFBot::SpawnCustom()
 			}
 		}
 		PostInventoryApplication();
+
+		CBaseCombatWeapon *pWeapon = GetActiveTFWeapon();
+		if ( !pWeapon || !Weapon_CanSwitchTo( pWeapon ) )
+		{
+			SwitchToNextBestWeapon( pWeapon );
+		}
+	}
+
+	m_iBotPresetTaunt = -1;
+	if (preset->FindKey("Taunt"))
+	{
+		auto def = GetItemSchema()->GetItemDefinitionByName(preset->GetString("Taunt"));
+		if (def)
+		{
+			m_iBotPresetTaunt = def->GetDefinitionIndex();
+		}
+		else 
+		{
+			Msg("Bot preset taunt definition not found: %s\n", preset->GetString("Taunt"));
+		}
 	}
 
 }

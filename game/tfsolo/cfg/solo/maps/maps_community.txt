@@ -2547,6 +2547,34 @@ maps_config
 				theme_snow 1
 			}
 		}
+
+		//mvm_coastrock
+		//{
+		//	name "Coastrock"
+		//	modename "#Gametype_MVM"
+		//	thumbArt "maps/menu_thumb_mvm_coastrock"
+		//	photosArt "maps/menu_photos_mvm_coastrock"
+		//	tags
+		//	{
+		//		mvm 1
+		//		flag_count 1
+		//		theme_coast 1
+		//	}
+		//}
+		//mvm_sequoia
+		//{
+		//	name "Sequoia"
+		//	modename "#Gametype_MVM"
+		//	thumbArt "maps/menu_thumb_mvm_sequoia"
+		//	photosArt "maps/menu_photos_mvm_sequoia"
+		//	tags
+		//	{
+		//		mvm 1
+		//		flag_count 1
+		//		cp_count 1
+		//		theme_forest 1
+		//	}
+		//}
 		
 	}
 }

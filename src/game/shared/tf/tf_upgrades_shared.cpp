@@ -246,7 +246,7 @@ int GetUpgradeStepData( CTFPlayer *pPlayer, int nWeaponSlot, int nUpgradeIndex, 
 	}
 
 	CEconItemAttributeDefinition* pInvAttribDef = NULL;
-	if ( pMannVsMachineUpgrade->szInvAttrib && pMannVsMachineUpgrade->szAttrib[0] )
+	if ( pMannVsMachineUpgrade->szInvAttrib && pMannVsMachineUpgrade->szInvAttrib[0] )
 	{
 		pInvAttribDef = ItemSystem()->GetStaticDataForAttributeByName( pMannVsMachineUpgrade->szInvAttrib );
 		if ( !pInvAttribDef )

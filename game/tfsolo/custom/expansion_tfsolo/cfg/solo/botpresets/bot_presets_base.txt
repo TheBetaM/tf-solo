@@ -4,6 +4,7 @@ bot_presets
 	{
 		Name "Milkman"
 		Class Scout
+		Taunt "Replay Taunt"
 		Items
 		{
 			"The Shortstop" {}
@@ -17,6 +18,7 @@ bot_presets
 	{
 		Name "Bonk Boy"
 		Class Scout
+		Taunt "Battin' a Thousand Taunt"
 		Items
 		{
 			"The Soda Popper" {}
@@ -30,6 +32,7 @@ bot_presets
 	{
 		Name "Public Enemy"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"Baby Face's Blaster" {}
@@ -43,6 +46,7 @@ bot_presets
 	{
 		Name "Retro Rebel"
 		Class Scout
+		Taunt "Taunt: The Carlton"
 		Items
 		{
 			"The Force-a-Nature" {}
@@ -69,6 +73,7 @@ bot_presets
 	{
 		Name "Sidekick"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"The Shortstop" {}
@@ -83,6 +88,7 @@ bot_presets
 	{
 		Name "Maximus"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"TTG Max Pistol" {}
@@ -95,6 +101,7 @@ bot_presets
 	{
 		Name "Football"
 		Class Scout
+		Taunt "Battin' a Thousand Taunt"
 		Items
 		{
 			"Ball-Kicking Boots" {}
@@ -116,6 +123,7 @@ bot_presets
 	{
 		Name "Cheetah"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"The Soda Popper" {}
@@ -128,6 +136,7 @@ bot_presets
 	{
 		Name "Warrior In Training"
 		Class Scout
+		Taunt "Battin' a Thousand Taunt"
 		Items
 		{
 			"Mad Milk" {}
@@ -141,6 +150,7 @@ bot_presets
 	{
 		Name "Chucklenut"
 		Class Scout
+		Taunt "Battin' a Thousand Taunt"
 		Items
 		{
 			"Batter's Helmet" {}
@@ -150,6 +160,7 @@ bot_presets
 	{
 		Name "Bonk! Enjoyer"
 		Class Scout
+		Taunt "Replay Taunt"
 		Items
 		{
 			"Bonk! Atomic Punch" {}
@@ -162,6 +173,7 @@ bot_presets
 	{
 		Name "Troublemaker"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"Scout Beanie" {}
@@ -171,6 +183,7 @@ bot_presets
 	{
 		Name "Wingman"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"The Brotherhood of Arms" {}
@@ -182,6 +195,7 @@ bot_presets
 	{
 		Name "Pro Skater"
 		Class Scout
+		Taunt "Taunt: The Boston Boarder"
 		Items
 		{
 			"The Cool Cat Cardigan" {}
@@ -193,6 +207,7 @@ bot_presets
 	{
 		Name "Delinquent"
 		Class Scout
+		Taunt "Taunt: The Boston Boarder"
 		Items
 		{
 			"The Delinquent's Down Vest" {}
@@ -204,6 +219,7 @@ bot_presets
 	{
 		Name "Fool"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"dec2014 Marauders Mask" {}
@@ -225,6 +241,7 @@ bot_presets
 	{
 		Name "Racer"
 		Class Scout
+		Taunt "Taunt: The Scooty Scoot"
 		Items
 		{
 			"Thrilling Tracksuit" {}
@@ -235,6 +252,7 @@ bot_presets
 	{
 		Name "Squire"
 		Class Scout
+		Taunt "Battin' a Thousand Taunt"
 		Items
 		{
 			"Herald's Helm" {}
@@ -246,6 +264,7 @@ bot_presets
 	{
 		Name "Rocketboy"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"Speedster's Spandex" {}
@@ -289,6 +308,7 @@ bot_presets
 	{
 		Name "Fast Food"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"Fast Food" {}
@@ -310,6 +330,7 @@ bot_presets
 	{
 		Name "Jester"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"The Last Laugh" {}
@@ -330,6 +351,7 @@ bot_presets
 	{
 		Name "Scoundrel"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"Speedy Scoundrel" {}
@@ -361,6 +383,7 @@ bot_presets
 	{
 		Name "Nuisance"
 		Class Scout
+		Taunt "Laugh Taunt"
 		Items
 		{
 			"School Nuisance" {}
@@ -381,6 +404,7 @@ bot_presets
 	{
 		Name "Headliner"
 		Class Scout
+		Taunt "Taunt: Showrunner's Spirit"
 		Items
 		{
 			"The Headliner" {}
@@ -415,6 +439,7 @@ bot_presets
 	{
 		Name "Batter Up"
 		Class Scout
+		Taunt "Battin' a Thousand Taunt"
 		Items
 		{
 			"Batter's Jersey" {}
@@ -427,6 +452,7 @@ bot_presets
 	{
 		Name "Boston Blitz"
 		Class Scout
+		Taunt "Taunt: The Trackman's Touchdown"
 		Items
 		{
 			"Boston Blitz Kit" {}
