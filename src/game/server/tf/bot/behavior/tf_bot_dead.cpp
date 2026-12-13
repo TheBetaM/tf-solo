@@ -51,7 +51,7 @@ ActionResult< CTFBot >	CTFBotDead::Update( CTFBot *me, float interval )
 		}
 	}
 
-	if ( TFGameRules()->IsPVEModeActive() && tf_bot_mvm_buyback.GetBool() && me->GetTeamNumber() == TF_TEAM_PVE_DEFENDERS && !me->IsPlayerClass( TF_CLASS_SCOUT ) && m_deadTimer.IsGreaterThen( 1.0f ) )
+	if ( TFGameRules()->IsPVEModeActive() && tf_bot_mvm_buyback.GetBool() && !me->GetWantsToBuyBack() && me->GetTeamNumber() == TF_TEAM_PVE_DEFENDERS && !me->IsPlayerClass( TF_CLASS_SCOUT ) && m_deadTimer.IsGreaterThen( 1.0f ) )
 	{
 		float flNextRespawn = TFGameRules()->GetNextRespawnWave( me->GetTeamNumber(), me );
 		if ( flNextRespawn )
@@ -75,9 +75,7 @@ ActionResult< CTFBot >	CTFBotDead::Update( CTFBot *me, float interval )
 
 			if ( iRespawnWait > 2.0f && iEnemiesAlive >= 10 )
 			{
-				CCommand args;
-				args.Tokenize( "td_buyback\n" );
-				me->ClientCommand( args );
+				me->SetWantsToBuyBack(true);
 				m_deadTimer.Reset();
 			}
 		}

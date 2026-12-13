@@ -22,6 +22,7 @@ extern ConVar tf_mm_trusted;
 extern ConVar tf_populator_debug;
 extern ConVar tf_populator_active_buffer_range;
 extern ConVar tf_mvm_miniboss_scale;
+extern ConVar tf_bot_item_bulk;
 
 ConVar tf_debug_placement_failure( "tf_debug_placement_failure", "0", FCVAR_CHEAT );
 
@@ -1307,12 +1308,27 @@ bool CTFBotSpawner::Spawn( const Vector &rawHere, EntityHandleVector_t *result )
 			CMissionPopulator *pMission = dynamic_cast< CMissionPopulator* >( GetPopulator() );
 			if ( pMission && ( pMission->GetMissionType() == CTFBot::MISSION_DESTROY_SENTRIES ) )
 			{
-				newBot->AddItem( "tw_sentrybuster" );
+				if ( tf_bot_item_bulk.GetBool() )
+				{
+					newBot->AddItemBulk( "tw_sentrybuster" );
+				}
+				else 
+				{
+					newBot->AddItem( "tw_sentrybuster" );
+				}
 			}
 			else
 			{
-				newBot->AddItem( g_szRomePromoItems_Hat[m_class] );
-				newBot->AddItem( g_szRomePromoItems_Misc[m_class] );
+				if ( tf_bot_item_bulk.GetBool() )
+				{
+					newBot->AddItemBulk( g_szRomePromoItems_Hat[m_class] );
+					newBot->AddItemBulk( g_szRomePromoItems_Misc[m_class] );
+				}
+				else 
+				{
+					newBot->AddItem( g_szRomePromoItems_Hat[m_class] );
+					newBot->AddItem( g_szRomePromoItems_Misc[m_class] );
+				}
 			}
 		}
 
@@ -1353,7 +1369,15 @@ bool CTFBotSpawner::Spawn( const Vector &rawHere, EntityHandleVector_t *result )
 
 			const char *name = g_aRawPlayerClassNamesShort[ nClassIndex ];
 
-			newBot->AddItem( CFmtStr( "Zombie %s", name ) );
+			if ( tf_bot_item_bulk.GetBool() )
+			{
+				newBot->AddItemBulk( CFmtStr( "Zombie %s", name ) );
+				newBot->PostInventoryApplication();
+			}
+			else 
+			{
+				newBot->AddItemBulk( CFmtStr( "Zombie %s", name ) );
+			}
 		}
 		else
 		{

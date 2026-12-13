@@ -74,6 +74,7 @@ ConVar tf_bot_spawn_use_preset_roster( "tf_bot_spawn_use_preset_roster", "0", FC
 ConVar tf_bot_spells( "tf_bot_spells", "1", FCVAR_CHEAT, "Bots will use spellbook spells if available." );
 ConVar tf_bot_buy_upgrades( "tf_bot_buy_upgrades", "1", FCVAR_NONE, "Bots will buy upgrades if available." );
 ConVar tf_bot_friendlyfire( "tf_bot_friendlyfire", "0", FCVAR_NONE, "Bots will treat friends as enemies when friendly fire is on." );
+ConVar tf_bot_item_bulk( "tf_bot_item_bulk", "1", FCVAR_NONE, "Apply items to bots in bulk instead of one at a time, less stuttery, but there may be inaccuracies." );
 
 extern ConVar tf_bot_sniper_spot_max_count;
 extern ConVar tf_bot_fire_weapon_min_time;
@@ -1558,6 +1559,24 @@ void CTFBot::PhysicsSimulate( void )
 
 		m_didReselectClass = true;
 	}
+
+	if ( m_wantsToBuyBack )
+	{
+		m_wantsToBuyBack = false;
+		if ( !IsAlive() )
+		{
+			CCommand args;
+			args.Tokenize( "td_buyback\n" );
+			ClientCommand( args );
+		}
+	}
+	if ( m_wantsToUseCanteen )
+	{
+		m_wantsToUseCanteen = false;
+		UseActionSlotItemPressed();
+		UseActionSlotItemReleased();
+	}
+
 }
 
 
@@ -5280,7 +5299,7 @@ Action< CTFBot > *CTFBot::OpportunisticallyUseWeaponAbilities( void )
 		{
 			m_lastUsedCanteenTimer.Start( RandomFloat( 3.0f, 10.0f ) );
 		}
-		if ( pPowerupBottle && pPowerupBottle->GetNumCharges() > 0 && pPowerupBottle->AllowedToUse() && m_lastUsedCanteenTimer.HasStarted() && m_lastUsedCanteenTimer.IsElapsed() )
+		if ( pPowerupBottle && pPowerupBottle->GetNumCharges() > 0 && !GetWantsToUseCanteen() && pPowerupBottle->AllowedToUse() && m_lastUsedCanteenTimer.HasStarted() && m_lastUsedCanteenTimer.IsElapsed() )
 		{
 			bool isThreatVisible = false;
 			bool isHurt = ( (float)GetHealth() / (float)GetMaxHealth() ) < tf_bot_health_ok_ratio.GetFloat();
@@ -5349,8 +5368,7 @@ Action< CTFBot > *CTFBot::OpportunisticallyUseWeaponAbilities( void )
 
 			if ( willUse )
 			{
-				UseActionSlotItemPressed();
-				UseActionSlotItemReleased();
+				SetWantsToUseCanteen(true);
 				m_lastUsedCanteenTimer.Reset();
 				m_lastUsedCanteenTimer.Start( RandomFloat( 3.0f, 10.0f ) );
 			}
@@ -5900,9 +5918,20 @@ void CTFBot::OnEventChangeAttributes( const CTFBot::EventChangeAttributes_t* pEv
 		SetHealth( nHealth );
 
 		// give items to bot before apply attribute changes
-		FOR_EACH_VEC( pEvent->m_items, i )
+		if ( tf_bot_item_bulk.GetBool() )
 		{
-			AddItem( pEvent->m_items[i] );
+			FOR_EACH_VEC( pEvent->m_items, i )
+			{
+				AddItemBulk( pEvent->m_items[i] );
+			}
+			PostInventoryApplication();
+		}
+		else 
+		{
+			FOR_EACH_VEC( pEvent->m_items, i )
+			{
+				AddItem( pEvent->m_items[i] );
+			}
 		}
 
 		// add attributes to equipped items
@@ -6336,7 +6365,14 @@ void CTFBot::SpawnCustom()
 		FOR_EACH_SUBKEY(kItems, kItem)
 		{
 			auto itemName = kItem->GetName();
-			AddItemBulk(itemName);
+			if (tf_bot_item_bulk.GetBool())
+			{
+				AddItemBulk(itemName);
+			}
+			else
+			{
+				AddItem(itemName);
+			}
 			if (kItem->GetFirstSubKey())
 			{
 				CSchemaItemDefHandle itemDef(itemName);
@@ -6366,8 +6402,11 @@ void CTFBot::SpawnCustom()
 				}
 			}
 		}
-		PostInventoryApplication();
-
+		if (tf_bot_item_bulk.GetBool())
+		{
+			PostInventoryApplication();
+		}
+		
 		CBaseCombatWeapon *pWeapon = GetActiveTFWeapon();
 		if ( !pWeapon || !Weapon_CanSwitchTo( pWeapon ) )
 		{

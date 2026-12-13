@@ -81,7 +81,7 @@ sv_script_block_runscriptfile, tf_teamgoal_hide
 - Where needed, bots will now follow the capture zone instead of the payload model directly
 - Fixed bots using Payload logic on hybrid maps like Snowplow
 - Fixed crash with bots after playing on a Mannpower map
-- Giants will now always avoid nav areas marked with nav_stop
+- Giants and MvM Attackers will now always avoid nav areas marked with nav_stop
 - Fixed bots not moving during setup in symmetrical capture point maps
 - Fixed bots trying to use resupply lockers in Sudden Death/Arena
 - Fixed players/bots firing weapons never affecting bot behavior in Sudden Death/Arena

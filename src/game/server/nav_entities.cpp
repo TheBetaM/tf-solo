@@ -25,6 +25,8 @@
 #endif
 
 #ifdef TF_DLL
+#include "tf_shareddefs.h"
+#include "tf_gamerules.h"
 #include "tf_player.h"
 #include "bot/tf_bot.h"
 #endif
@@ -189,6 +191,11 @@ bool CFuncNavCost::IsApplicableTo( CBaseCombatCharacter *who ) const
 	CTFBot *bot = ToTFBot( who );
 	if ( bot )
 	{
+		if ( TFGameRules()->IsMannVsMachineMode() && bot->GetTeamNumber() == TF_TEAM_PVE_DEFENDERS )
+		{
+			return false;
+		}
+
 		if ( bot->HasTheFlag() )
 		{
 			if ( HasTag( "bomb_carrier" ) )

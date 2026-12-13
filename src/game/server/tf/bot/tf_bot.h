@@ -509,6 +509,11 @@ public:
 	bool ShouldReEvaluateCurrentClass( void ) const;
 	void ReEvaluateCurrentClass( void );
 
+	bool GetWantsToBuyBack() { return m_wantsToBuyBack; };
+	void SetWantsToBuyBack(bool b) { m_wantsToBuyBack = b; };
+	bool GetWantsToUseCanteen() { return m_wantsToUseCanteen; };
+	void SetWantsToUseCanteen(bool b) { m_wantsToUseCanteen = b; };
+
 	void SpawnCustom( void );
 	int GetPresetTauntItemDefID() { return m_iBotPresetTaunt; };
 	void SetPresetTauntItemDefID(int id) { m_iBotPresetTaunt = id; };
@@ -615,6 +620,8 @@ private:
 	bool m_bHasUpgradedAfterSpawn;
 
 	int m_iBotPresetTaunt;
+	bool m_wantsToBuyBack;
+	bool m_wantsToUseCanteen;
 };
 
 
