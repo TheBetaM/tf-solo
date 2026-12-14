@@ -5040,22 +5040,44 @@ void CTFCustomMatchModeDialog::CreateControls()
 		}
 		else
 		{
-			CFmtStr1024 fmtModeCommand(
-				"mode$%u", mode.ModeOverride
-			);
-			CExButton* mapButton = new CExButton(holder, "ModeButton", "", this, fmtModeCommand);
-			mapButton->SetSize(256, 256);
-			mapButton->SetZPos(3);
-			mapButton->AddActionSignalTarget(this);
-			mapButton->SetVisible(true);
-			mapButton->PassMouseTicksTo(this, true);
-			if (!bFirstItem)
+			if ( !stricmp( mode.ModeName, "#Gametype_MVM" ) )
 			{
-				mapButton->SetArmed(true);
-				mapButton->RequestFocus(0);
-				bFirstItem = true;
+				CFmtStr1024 fmtMvmCommand(
+					"mvm$%u", mode.ModeOverride
+				);
+				CExButton* mapButton = new CExButton(holder, "ModeButton", "", this, fmtMvmCommand);
+				mapButton->SetSize(256, 256);
+				mapButton->SetZPos(3);
+				mapButton->AddActionSignalTarget(this);
+				mapButton->SetVisible(true);
+				mapButton->PassMouseTicksTo(this, true);
+				if (!bFirstItem)
+				{
+					mapButton->SetArmed(true);
+					mapButton->RequestFocus(0);
+					bFirstItem = true;
+				}
+				MapDesc.InsertOrReplace(V_strdup(fmtMvmCommand), V_strdup(fmtModeDesc));
 			}
-			MapDesc.InsertOrReplace(V_strdup(fmtModeCommand), V_strdup(fmtModeDesc));
+			else 
+			{
+				CFmtStr1024 fmtModeCommand(
+					"mode$%u", mode.ModeOverride
+				);
+				CExButton* mapButton = new CExButton(holder, "ModeButton", "", this, fmtModeCommand);
+				mapButton->SetSize(256, 256);
+				mapButton->SetZPos(3);
+				mapButton->AddActionSignalTarget(this);
+				mapButton->SetVisible(true);
+				mapButton->PassMouseTicksTo(this, true);
+				if (!bFirstItem)
+				{
+					mapButton->SetArmed(true);
+					mapButton->RequestFocus(0);
+					bFirstItem = true;
+				}
+				MapDesc.InsertOrReplace(V_strdup(fmtModeCommand), V_strdup(fmtModeDesc));
+			}
 		}
 
 		m_pListPanel->AddItem(NULL, holder);

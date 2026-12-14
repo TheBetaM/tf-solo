@@ -2,6 +2,445 @@ maps_config
 {
     maps
     {
-
+        workshop_455168490
+		{
+			mvm
+            {
+                Skullcove1
+                {
+                    file "mvm_skullcove_nightmare"
+                    name "Nightmare"
+                    type "#TF_MVM_Challenge_Endurance"
+                    skill "#TF_MvM_Advanced"
+                    waves 1
+                }
+                Skullcove2
+                {
+                    file "mvm_skullcove_horror"
+                    name "Horror"
+                    type "#TF_MVM_Challenge_Endurance"
+                    skill "#TF_MvM_Expert"
+                    waves 1
+                }
+            }
+		}
+		workshop_580052046
+		{
+			mvm
+            {
+                Powerplant1
+                {
+                    file "mvm_powerplant_rc5"
+                    name "Megawatt Melee"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    waves 7
+                }
+                Powerplant2
+                {
+                    file "mvm_powerplant_rc5_intermediate"
+                    name "Surge Protector"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    waves 7
+                }
+                Powerplant3
+                {
+                    file "mvm_powerplant_rc5_advanced1"
+                    name "Reactor Rampage"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 7
+                }
+                Powerplant4
+                {
+                    file "mvm_powerplant_rc5_advanced2"
+                    name "Machine Meltdown"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 7
+                }
+                Powerplant5
+                {
+                    file "mvm_powerplant_rc5_advanced3"
+                    name "System Shutdown"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 5
+                }
+                Powerplant6
+                {
+                    file "mvm_powerplant_rc5_advanced4"
+                    name "Power Struggle"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 6
+                }
+                Powerplant7
+                {
+                    file "mvm_powerplant_rc5_expert1"
+                    name "Critical Current"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Expert"
+                    waves 6
+                }
+                Powerplant8
+                {
+                    file "mvm_powerplant_rc5_expert2"
+                    name "Depredation"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Expert"
+                    waves 7
+                }
+            }
+		}
+		workshop_974915319
+		{
+            mvm
+            {
+                Potassium1
+                {
+                    file "mvm_potassium_rc3"
+                    name "Potassium"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    waves 6
+                }
+            }
+        }
+        workshop_1097782363
+        {
+            mvm
+            {
+                Spacepost1
+                {
+                    file "norm_stellar_smash"
+                    name "Stellar Smash"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    waves 7
+                }
+                Spacepost2
+                {
+                    file "int_stardust_crusade"
+                    name "Stardust Crusade"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    waves 6
+                }
+                Spacepost3
+                {
+                    file "adv_wormhole_wreck"
+                    name "Wormhole Wreck"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 7
+                }
+                Spacepost4
+                {
+                    file "exp_outworld_oppression"
+                    name "Outworld Oppression"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Expert"
+                    waves 6
+                }
+            }
+        }
+        workshop_1505860413
+        {
+            mvm
+            {
+                Doppler1
+                {
+                    file "ws_nor_shortwave"
+                    name "Shortwave"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    tour "Canteen Crasher (2018)"
+                    waves 6
+                }
+                Doppler2
+                {
+                    file "ws_adv_metallic_madness"
+                    name "Metallic Madness"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "Magnetic Mayhem (2024)"
+                    waves 6
+                }
+                Doppler3
+                {
+                    file "ws_adv_vendetta"
+                    name "Vendetta"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "Voltaic Violence (2023)"
+                    waves 7
+                }
+                Doppler4
+                {
+                    file "ws_adv_delta_drop"
+                    name "Delta Drop"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "Binary Blackout (2021)"
+                    waves 6
+                }
+                Doppler5
+                {
+                    file "ws_adv_force_restart"
+                    name "Force Restart"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "Canteen Crasher (2018)"
+                    waves 6
+                }
+            }
+        }
+        workshop_3531674073
+        {
+            mvm
+            {
+                Paradigm1
+                {
+                    file "mvm_paradigm_rc5"
+                    name "Denritic Destruction"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 7
+                }
+            }
+        }
+        workshop_3534489773
+        {
+            mvm
+            {
+                Midtown1
+                {
+                    file "mvm_midtown_b3_advanced1"
+                    name "Street Sweep"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 6
+                }
+                Midtown2
+                {
+                    file "mvm_midtown_b3_advanced2"
+                    name "Streetlight Signal"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 6
+                }
+            }
+        }
+        workshop_3549280896
+        {
+            mvm
+            {
+                Calico1
+                {
+                    file "workshop/mvm_calico_rc2b.ugc3549280896"
+                    name "Training Duty"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    waves 7
+                }
+            }
+        }
+        workshop_3552413209
+        {
+            mvm
+            {
+                Hoovydam1
+                {
+                    file "ws_int_dizzying_drill"
+                    name "Dizzying Drill"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    tour "Magnetic Mayhem (2024)"
+                    waves 6
+                }
+                Hoovydam2
+                {
+                    file "ws_adv_blast_perfect"
+                    name "Blast Perfect"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "Digital Directive (2021)"
+                    waves 3
+                }
+                Hoovydam3
+                {
+                    file "ws_adv_hydro_horsepower"
+                    name "Hydro Horsepower"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "Galvanized Gauntlet (2023)"
+                    waves 5
+                }
+                Hoovydam4
+                {
+                    file "ws_adv_kinetic_energy"
+                    name "Kinetic Energy"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "Madness vs Machines (2019)"
+                    waves 6
+                }
+                Hoovydam5
+                {
+                    file "ws_nor_hoover_havoc"
+                    name "Hoover Havoc"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    waves 6
+                }
+            }
+        }
+        workshop_3554323315
+        {
+            mvm
+            {
+                Condemned1
+                {
+                    file "norm_horde_horrors"
+                    name "Horde Horrors"
+                    type "#TF_MVM_Challenge_Endurance"
+                    skill "#TF_MvM_Normal"
+                    tour "Canteen Crasher (2018)"
+                    waves 1
+                }
+                Condemned2
+                {
+                    file "int_thriller_terror"
+                    name "Thriller Terror"
+                    type "#TF_MVM_Challenge_Endurance"
+                    skill "#TF_MvM_Intermediate"
+                    tour "Canteen Crasher (2018)"
+                    waves 1
+                }
+                Condemned3
+                {
+                    file "adv_unholy_undead"
+                    name "Unholy Undead"
+                    type "#TF_MVM_Challenge_Endurance"
+                    skill "#TF_MvM_Advanced"
+                    tour "Canteen Crasher (2018)"
+                    waves 1
+                }
+            }
+        }
+        workshop_3554508804
+        {
+            mvm
+            {
+                Lainos1
+                {
+                    file "workshop/mvm_lainos_rc17.ugc3554508804"
+                    name "Lainos Normal"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    waves 6
+                }
+                Lainos2
+                {
+                    file "mvm_lainos_rc17_intermediate"
+                    name "Lainos Intermediate"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    waves 6
+                }
+                Lainos3
+                {
+                    file "mvm_lainos_rc17_advanced"
+                    name "Lainos Advanced"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 7
+                }
+            }
+        }
+        workshop_3556397782
+        {
+            mvm
+            {
+                Ventus1
+                {
+                    file "mvm_ventus_rc3"
+                    name "Beachside Blitz"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    waves 7
+                }
+            }
+        }
+        workshop_3557295574
+        {
+            mvm
+            {
+                Motherland1
+                {
+                    file "mvm_motherland_b45ws_exp_means_of_destruction"
+                    name "Means of Destruction"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Expert"
+                    waves 6
+                }
+                Motherland2
+                {
+                    file "mvm_motherland_b45ws_int_carbureted_clash"
+                    name "Carbureted Clash"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    waves 5
+                }
+                Motherland3
+                {
+                    file "mvm_motherland_b45ws_adv_tundra_flux"
+                    name "Tundra Flux"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 6
+                }
+                Motherland4
+                {
+                    file "mvm_motherland_b45ws_adv_five_wave_plan"
+                    name "Five-Wave Plan"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 5
+                }
+                Motherland5
+                {
+                    file "mvm_motherland_b45ws_int_russian_riot"
+                    name "Russian Riot"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    waves 7
+                }
+                Motherland6
+                {
+                    file "mvm_motherland_b45ws_adv_gray_scare_wip"
+                    name "Gray Scare"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    waves 6
+                }
+            }
+        }
+        workshop_3557315654
+        {
+            mvm
+            {
+                LastResort1
+                {
+                    file "mvm_lastresort"
+                    name "The Last Resort"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    waves 7
+                }
+            }
+        }
     }
 }

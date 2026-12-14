@@ -8760,6 +8760,19 @@ maps_config
 				theme_snow 1
 			}
 		}
+		workshop_3855655875
+		{
+			name "Heap"
+			modename "#Gametype_CTF"
+			tags
+			{
+				ctf 1
+				flag_count 1
+				flag_invade 1
+				symm 1
+				theme_industrial 1
+			}
+		}
 		
 	}
 }
