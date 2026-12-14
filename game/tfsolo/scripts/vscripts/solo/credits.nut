@@ -72,6 +72,30 @@ OnGameEvent_teamplay_round_win = function(params)
 		team = params.team,
 	})
 }
+
+OnGameEvent_mvm_wave_complete = function(params)
+{
+	if (TFSOLO.IsSolo || TFSOLO.IsCampaign)
+	{
+		return
+	}
+
+	FireScriptHook("custom_match_over",
+	{
+		team = 2,
+	})
+}
+
+OnGameEvent_mvm_begin_wave = function(params)
+{
+	if (TFSOLO.IsSolo || TFSOLO.IsCampaign)
+	{
+		return
+	}
+
+	SetSoloObjectivesResFile("")
+	TFSOLO.CustomPointTally = 0
+}
 	
 OnGameEvent_teamplay_game_over = function(params)
 {

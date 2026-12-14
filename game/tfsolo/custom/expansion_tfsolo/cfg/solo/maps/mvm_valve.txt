@@ -1,0 +1,309 @@
+maps_config
+{
+    maps
+    {
+        mvm_bigrock
+        {
+            mvm
+            {
+                BigRock
+                {
+                    file "mvm_bigrock"
+                    name "#TF_MVM_Challenge_BigRock"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    tour "#TF_MvM_Tour_0"
+                    waves 6
+                }
+                Bigrock1
+                {
+                    file "mvm_bigrock_advanced1"
+                    name "#TF_MVM_Challenge_Bigrock1"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_2"
+                    waves 7
+                }
+                Bigrock2
+                {
+                    file "mvm_bigrock_advanced2"
+                    name "#TF_MVM_Challenge_Bigrock2"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_2"
+                    waves 8
+                }
+            }
+        }
+        mvm_coaltown
+        {
+            mvm
+            {
+                CoalTown1
+                {
+                    file "mvm_coaltown"
+                    name "#TF_MVM_Challenge_CoalTown1"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    tour "#TF_MvM_Tour_0"
+                    waves 6
+                }
+                CoalTown2
+                {
+                    file "mvm_coaltown_advanced"
+                    name "#TF_MVM_Challenge_CoalTown2"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_1"
+                    waves 7
+                }
+                CoalTown3
+                {
+                    file "mvm_coaltown_advanced2"
+                    name "#TF_MVM_Challenge_CoalTown3"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_1"
+                    waves 6
+                }
+                CoalTown_Intermediate
+                {
+                    file "mvm_coaltown_intermediate"
+                    name "#TF_MVM_Challenge_CoalTown_Intermediate"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    tour "#TF_MvM_Tour_Intermediate_1"
+                    waves 6
+                }
+                CoalTown_Intermediate2
+                {
+                    file "mvm_coaltown_intermediate2"
+                    name "#TF_MVM_Challenge_CoalTown_Intermediate2"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    tour "#TF_MvM_Tour_Intermediate_1"
+                    waves 6
+                }
+                CoalTown_Expert1
+                {
+                    file "mvm_coaltown_expert1"
+                    name "#TF_MVM_Challenge_CoalTown_Expert1"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Expert"
+                    tour "#TF_MvM_Tour_Expert_1"
+                    waves 7
+                }
+            }
+        }
+        mvm_decoy
+        {
+            mvm
+            {
+                Decoy1
+                {
+                    file "mvm_decoy"
+                    name "#TF_MVM_Challenge_Decoy1"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    tour "#TF_MvM_Tour_0"
+                    waves 8
+                }
+                Decoy2
+                {
+                    file "mvm_decoy_advanced"
+                    name "#TF_MVM_Challenge_Decoy2"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_1"
+                    waves 8
+                }
+                Decoy3
+                {
+                    file "mvm_decoy_advanced2"
+                    name "#TF_MVM_Challenge_Decoy3"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_1"
+                    waves 6
+                }
+                Decoy4
+                {
+                    file "mvm_decoy_advanced3"
+                    name "#TF_MVM_Challenge_Decoy4"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_2"
+                    waves 6
+                }
+                Decoy_Intermediate
+                {
+                    file "mvm_decoy_intermediate"
+                    name "#TF_MVM_Challenge_Decoy_Intermediate"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    tour "#TF_MvM_Tour_Intermediate_1"
+                    waves 7
+                }
+                Decoy_Intermediate2
+                {
+                    file "mvm_decoy_intermediate2"
+                    name "#TF_MVM_Challenge_Decoy_Intermediate2"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    tour "#TF_MvM_Tour_Intermediate_1"
+                    waves 6
+                }
+                Decoy_Expert1
+                {
+                    file "mvm_decoy_expert1"
+                    name "#TF_MVM_Challenge_Decoy_Expert1"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Expert"
+                    tour "#TF_MvM_Tour_Expert_1"
+                    waves 7
+                }
+            }
+        }
+        mvm_ghost_town
+        {
+            mvm
+            {
+                Ghost_Town
+                {
+                    file "mvm_ghost_town"
+                    name "#TF_MVM_Challenge_Ghost_Town"
+                    type "#TF_MVM_Challenge_Endurance"
+                    skill "#TF_MvM_Haunted"
+                    tour "#TF_MvM_Tour_0"
+                    waves 1
+                }
+            }
+        }
+        mvm_mannhattan
+        {
+            mvm
+            {
+                Mannhattan
+                {
+                    file "mvm_mannhattan"
+                    name "#TF_MVM_Challenge_Mannhattan"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    tour "#TF_MvM_Tour_0"
+                    waves 6
+                }
+                Mannhattan1
+                {
+                    file "mvm_mannhattan_advanced1"
+                    name "#TF_MVM_Challenge_Mannhattan1"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_3"
+                    waves 6
+                }
+                Mannhattan2
+                {
+                    file "mvm_mannhattan_advanced2"
+                    name "#TF_MVM_Challenge_Mannhattan2"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_3"
+                    waves 6
+                }
+            }
+        }
+        mvm_mannworks
+        {
+            mvm
+            {
+                Mannworks1
+                {
+                    file "mvm_mannworks"
+                    name "#TF_MVM_Challenge_Mannworks1"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Normal"
+                    tour "#TF_MvM_Tour_0"
+                    waves 7
+                }
+                Mannworks2
+                {
+                    file "mvm_mannworks_advanced"
+                    name "#TF_MVM_Challenge_Mannworks2"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_1"
+                    waves 7
+                }
+                Mannworks3
+                {
+                    file "mvm_mannworks_ironman"
+                    name "#TF_MVM_Challenge_Mannworks3"
+                    type "#TF_MVM_Challenge_Endurance"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_1"
+                    waves 3
+                }
+                Mannworks_Intermediate
+                {
+                    file "mvm_mannworks_intermediate"
+                    name "#TF_MVM_Challenge_Mannworks_Intermediate"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    tour "#TF_MvM_Tour_Intermediate_1"
+                    waves 6
+                }
+                Mannworks_Intermediate2
+                {
+                    file "mvm_mannworks_intermediate2"
+                    name "#TF_MVM_Challenge_Mannworks_Intermediate2"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    tour "#TF_MvM_Tour_Intermediate_1"
+                    waves 6
+                }
+                Mannworks_Expert1
+                {
+                    file "mvm_mannworks_expert1"
+                    name "#TF_MVM_Challenge_Mannworks_Expert1"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Expert"
+                    tour "#TF_MvM_Tour_Expert_1"
+                    waves 5
+                }
+            }
+        }
+        mvm_rottenburg
+        {
+            mvm
+            {
+                Rottenburg
+                {
+                    file "mvm_rottenburg"
+                    name "#TF_MVM_Challenge_Rottenburg"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Intermediate"
+                    tour "#TF_MvM_Tour_0"
+                    waves 7
+                }
+                Rottenburg1
+                {
+                    file "mvm_rottenburg_advanced1"
+                    name "#TF_MVM_Challenge_Rottenburg1"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_3"
+                    waves 7
+                }
+                Rottenburg2
+                {
+                    file "mvm_rottenburg_advanced2"
+                    name "#TF_MVM_Challenge_Rottenburg2"
+                    type "#TF_MVM_Challenge_Invasion"
+                    skill "#TF_MvM_Advanced"
+                    tour "#TF_MvM_Tour_Advanced_3"
+                    waves 7
+                }
+            }
+        }
+    }
+}

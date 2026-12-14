@@ -408,6 +408,45 @@ void CVictoryPanel::RatingScoreUpdate( )
 	}
 
 	m_pRatingContainerPanel->SetDialogVariable( RATING_SCORE_STR, pletterScore );
+
+	KeyValues* save = TFInventoryManager()->GetSaveData();
+	KeyValues* saveMaps = NULL;
+	KeyValues* saveMap = NULL;
+	KeyValues* saveMvm = NULL;
+	KeyValues* saveMvmMission = NULL;
+	ConVarRef tfsolo_mapentry( "tfsolo_mapentry" );
+	ConVarRef tf_mvm_popfile_mission( "tf_mvm_popfile_mission" );
+	const char* pszMapName = tfsolo_mapentry.GetString();
+	const char* pszPopfile = tf_mvm_popfile_mission.GetString();
+	if ( save && pszMapName && pszMapName[0] )
+	{
+		saveMaps = save->FindKey( "Maps" );
+		if ( !saveMaps )
+		{
+			saveMaps = save->CreateKey( "Maps" );
+		}
+		saveMap = saveMaps->FindKey( pszMapName );
+		if ( !saveMap )
+		{
+			saveMap = saveMaps->CreateKey( pszMapName );
+		}
+		saveMvm = saveMap->FindKey( "mvm" );
+		if ( !saveMvm )
+		{
+			saveMvm = saveMap->CreateKey( "mvm" );
+		}
+		saveMvmMission = saveMvm->FindKey( pszPopfile );
+		if ( !saveMvmMission )
+		{
+			saveMvmMission = saveMvm->CreateKey( pszPopfile );
+		}
+		if ( fPercent > saveMvmMission->GetFloat( "BestRank" ) )
+		{
+			saveMvmMission->SetFloat( "BestRank", fPercent );
+		}
+		
+		TFInventoryManager()->WriteSaveData();
+	}
 }
 
 

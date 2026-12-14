@@ -1343,6 +1343,7 @@ void CTFTextToolTip::ShowTooltip( Panel *pCurrentPanel )
 static vgui::DHANDLE<CTFAdvancedOptionsDialog> g_pTFAdvancedOptionsDialog;
 static vgui::DHANDLE<CTFModCreditsDialog> g_pTFModCreditsDialog;
 static vgui::DHANDLE<CTFCustomMatchSettingsDialog> g_pTFCustomMatchSettingsDialog;
+static vgui::DHANDLE<CTFCustomMatchMVMMissionDialog> g_pTFCustomMatchMVMMissionDialog;
 static vgui::DHANDLE<CTFCustomMatchModeDialog> g_pTFCustomMatchModeDialog;
 static vgui::DHANDLE<CTFCustomMatchMapDialog> g_pTFCustomMatchMapDialog;
 static vgui::DHANDLE<CTFAchievementsDialog> g_pTFAchievementsDialog;
@@ -2969,6 +2970,7 @@ CTFCustomMatchSettingsDialog::CTFCustomMatchSettingsDialog(vgui::Panel* parent, 
 	m_iRequestedMode = 0;
 	m_iszRequestedMapMod = NULL;
 	m_iszRequestedMapOverride = NULL;
+	m_iszRequestedMapMVMMission = NULL;
 
 	// 	MoveToCenterOfScreen();
 	// 	SetSizeable( false );
@@ -3309,7 +3311,7 @@ void CTFCustomMatchSettingsDialog::DestroyControls()
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CTFCustomMatchSettingsDialog::Deploy( const char* map, int mode, const char* mapmod, const char* mapoverride )
+void CTFCustomMatchSettingsDialog::Deploy( const char* map, int mode, const char* mapmod, const char* mapoverride, const char* mvmmission )
 {
 	m_iszRequestedMap = V_strdup(map);
 	m_iRequestedMode = mode;
@@ -3328,6 +3330,14 @@ void CTFCustomMatchSettingsDialog::Deploy( const char* map, int mode, const char
 	else
 	{
 		m_iszRequestedMapOverride = NULL;
+	}
+	if ( mvmmission && mvmmission[0] )
+	{
+		m_iszRequestedMapMVMMission = V_strdup( mvmmission );
+	}
+	else
+	{
+		m_iszRequestedMapMVMMission = NULL;
 	}
 
 	SetVisible(true);
@@ -3561,12 +3571,469 @@ void CTFCustomMatchSettingsDialog::StartMatch(void)
 		);
 		engine->ClientCmd_Unrestricted( fmtMapModCommand.Access() );
 	}
+	if ( m_iszRequestedMapMVMMission && m_iszRequestedMapMVMMission[0] )
+	{
+		engine->ClientCmd_Unrestricted( "tf_mvm_disconnect_on_victory 1\n" );
+		CFmtStr1024 fmtMapMissionCommand(
+			"tf_mvm_popfile_mission %s\n", m_iszRequestedMapMVMMission 
+		);
+		engine->ClientCmd_Unrestricted( fmtMapMissionCommand.Access() );
+
+		const char* mvmpopfile = "default";
+
+		KeyValues* missions = NULL;
+		if ( mapKV )
+		{
+			missions = mapKV->FindKey( "mvm" );
+		}
+		if ( missions )
+		{
+			KeyValues* missionkey = missions->FindKey( m_iszRequestedMapMVMMission );
+			if ( missionkey )
+			{
+				mvmpopfile = V_strdup( missionkey->GetString( "file" ) );
+			}
+		}
+		CFmtStr1024 fmtMapModCommand(
+			"tf_mvm_popfile_requested %s\n", mvmpopfile
+		);
+		engine->ClientCmd_Unrestricted( fmtMapModCommand.Access() );
+	}
 
 	CFmtStr1024 fmtMapCommand(
 		"wait\nwait\nmaxplayers 33\n\nprogress_enable\nmap %s\n", mapFile
 	);
 	engine->ClientCmd_Unrestricted( fmtMapCommand.Access() );
 	//GetMMDashboard()->OnCommand("dimmer_hide");
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Constructor
+//-----------------------------------------------------------------------------
+CTFCustomMatchMVMMissionDialog::CTFCustomMatchMVMMissionDialog(vgui::Panel* parent) : BaseClass(NULL, "TFCustomMatchMVMMissionDialog")
+{
+	// Need to use the clientscheme (we're not parented to a clientscheme'd panel)
+	vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFileEx(enginevgui->GetPanel(PANEL_CLIENTDLL), "resource/ClientScheme.res", "ClientScheme");
+	SetScheme(scheme);
+	SetProportional(true);
+
+	m_pListPanel = new vgui::PanelListPanel(this, "PanelListPanel");
+
+	m_TitleLabel = new CExLabel(this, "TitleLabel", "");
+	m_DescLabel = new CExLabel(this, "DescLabel", "");
+
+	m_pToolTip = new CTFTextToolTip(this);
+	m_pToolTipEmbeddedPanel = new vgui::EditablePanel(this, "TooltipPanel");
+	m_pToolTipEmbeddedPanel->SetKeyBoardInputEnabled(false);
+	m_pToolTipEmbeddedPanel->SetMouseInputEnabled(false);
+	m_pToolTip->SetEmbeddedPanel(m_pToolTipEmbeddedPanel);
+	m_pToolTip->SetTooltipDelay(0);
+
+	m_iszRequestedMap = "";
+	m_iRequestedMode = 0;
+	m_iLastCategory = 0;
+	m_iszRequestedMapMod = NULL;
+	m_iszRequestedMapOverride = NULL;
+
+	MissionDesc.SetLessFunc( DefLessFunc( const char* ) );
+	MissionDesc.Purge();
+
+	// 	MoveToCenterOfScreen();
+	// 	SetSizeable( false );
+	// 	SetDeleteSelfOnClose( true );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Destructor
+//-----------------------------------------------------------------------------
+CTFCustomMatchMVMMissionDialog::~CTFCustomMatchMVMMissionDialog()
+{
+	
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFCustomMatchMVMMissionDialog::ApplySchemeSettings(vgui::IScheme* pScheme)
+{
+	BaseClass::ApplySchemeSettings(pScheme);
+
+	LoadControlSettings("resource/ui/TFCustomMatchMVMMissionDialog.res");
+	m_pListPanel->SetFirstColumnWidth(0);
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFCustomMatchMVMMissionDialog::ApplySettings(KeyValues* inResourceData)
+{
+	BaseClass::ApplySettings(inResourceData);
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFCustomMatchMVMMissionDialog::OnClose()
+{
+	BaseClass::OnClose();
+
+	TFModalStack()->PopModal(this);
+	MarkForDeletion();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+// Input  : *command - 
+//-----------------------------------------------------------------------------
+void CTFCustomMatchMVMMissionDialog::OnCommand(const char* command)
+{
+	if ( !stricmp( command, "Ok" ))
+	{
+		OnClose();
+		return;
+	}
+	else if ( !stricmp( command, "Close" ) )
+	{
+		OnClose();
+		if ( g_pTFCustomMatchModeDialog.Get() == NULL )
+		{
+			g_pTFCustomMatchModeDialog = vgui::SETUP_PANEL( new CTFCustomMatchModeDialog( NULL ) );
+		}
+		g_pTFCustomMatchModeDialog->m_iLastCategory = m_iLastCategory;
+		g_pTFCustomMatchModeDialog->Deploy( m_iszRequestedMap );
+
+		return;
+	}
+	else if ( !V_strnicmp( command, "mvm$", 4 ) )
+	{
+		CUtlStringList outStr;
+		V_SplitString( command, "$", outStr );
+		const char* mvmmissionname = V_strdup( outStr[1] );
+
+		if ( g_pTFCustomMatchSettingsDialog.Get() == NULL )
+		{
+			g_pTFCustomMatchSettingsDialog = vgui::SETUP_PANEL( new CTFCustomMatchSettingsDialog( NULL, true ) );
+		}
+		g_pTFCustomMatchSettingsDialog->m_iLastCategory = m_iLastCategory;
+		g_pTFCustomMatchSettingsDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride, mvmmissionname );
+
+		OnClose();
+		return;
+	}
+
+	BaseClass::OnCommand( command );
+}
+
+void CTFCustomMatchMVMMissionDialog::OnKeyCodeTyped(KeyCode code)
+{
+	// force ourselves to be closed if the escape key it pressed
+	if (code == KEY_ESCAPE)
+	{
+		OnClose();
+	}
+	else
+	{
+		BaseClass::OnKeyCodeTyped(code);
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFCustomMatchMVMMissionDialog::OnKeyCodePressed(KeyCode code)
+{
+	// force ourselves to be closed if the escape key it pressed
+	if (GetBaseButtonCode(code) == KEY_XBUTTON_B || GetBaseButtonCode(code) == STEAMCONTROLLER_B || GetBaseButtonCode(code) == STEAMCONTROLLER_START)
+	{
+		OnClose();
+	}
+	else
+	{
+		BaseClass::OnKeyCodePressed(code);
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFCustomMatchMVMMissionDialog::CreateControls()
+{
+	DestroyControls();
+
+	if ( !m_iszRequestedMap )
+	{
+		return;
+	}
+
+	Panel* objParent = m_pListPanel;
+	m_pListPanel->SetNumColumns( 1 );
+
+	IScheme* pScheme = scheme()->GetIScheme(GetScheme());
+	vgui::HFont hTextFont = pScheme->GetFont("HudFontSmallestBold", true);
+	Color tanDark = pScheme->GetColor("TanDark", Color(255, 0, 0, 255));
+	Color textColor = Color(255, 255, 255, 255);
+	Color textShadowColor = Color(0, 0, 0, 255);
+	Color textGreenColor = Color(0, 255, 0, 255);
+	Color textYellowColor = Color(255, 255, 0, 255);
+
+	KeyValuesAD config("maps_config");
+	if ( !config->LoadFromFile( g_pFullFileSystem, TFSOLO_CUSTOM_MATCH_MAPS_FILE, "GAME" ) )
+	{
+		Msg("Unable to parse maps_config.txt into keyvalues.\n");
+		return;
+	}
+	KeyValues* maps = config->FindKey("maps");
+	if ( !maps )
+	{
+		return;
+	}
+	KeyValues* map = maps->FindKey( m_iszRequestedMap );
+	KeyValues* missions = NULL;
+	if ( map )
+	{
+		missions = map->FindKey( "mvm" );
+	}
+	if ( !map || !missions )
+	{
+		// TODO: generic missions list
+
+		EditablePanel* holder = new EditablePanel(objParent, "MissionHolder");
+		//holder->SetSize(1024, 64);
+		holder->SetAutoResize( PIN_TOPLEFT, Panel::AUTORESIZE_RIGHT, 0, 0, 0, 0 );
+
+		wchar_t wszText[1024] = L"Default Mission";
+		CFmtStr1024 fmtModeCommand(
+			"mvm$%s", "default"
+		);
+		CExButton* mapButton = new CExButton(holder, "ModeButton", wszText, this, fmtModeCommand);
+		//mapButton->SetSize(1024, 64);
+		mapButton->SetAutoResize( PIN_TOPLEFT, Panel::AUTORESIZE_RIGHT, 0, 0, 0, 0 );
+		mapButton->SetZPos(3);
+		mapButton->AddActionSignalTarget(this);
+		mapButton->SetVisible(true);
+		mapButton->PassMouseTicksTo(this, true);
+		mapButton->SetFont(pScheme->GetFont("HudFontSmallBold", true));
+		MissionDesc.InsertOrReplace(V_strdup(fmtModeCommand), "");
+
+		m_pListPanel->AddItem(NULL, holder);
+
+		return;
+	}
+	KeyValues* save = TFInventoryManager()->GetSaveData();
+	KeyValues* saveMaps = NULL;
+	KeyValues* saveMap = NULL;
+	KeyValues* saveMapMVMMissions = NULL;
+	bool bHasMapSave = false;
+	if ( save )
+	{
+		saveMaps = save->FindKey( "Maps" );
+		if ( saveMaps )
+		{
+			saveMap = saveMaps->FindKey( m_iszRequestedMap );
+			if ( saveMap )
+			{
+				saveMapMVMMissions = saveMap->FindKey( "mvm" );
+				if ( saveMapMVMMissions )
+				{
+					bHasMapSave = true;
+				}
+			}
+		}
+	}
+
+	CUtlVector<MissionOption> possibleMissions;
+
+	KeyValues* key = missions->GetFirstSubKey();
+	while ( key )
+	{
+		MissionOption option;
+		
+		option.File = V_strdup( key->GetString( "file" ) );
+		option.Name = V_strdup( key->GetString( "name" ) );
+		option.Type = V_strdup( key->GetString( "type", "#TF_MVM_Challenge_Invasion" ) );
+		option.Skill = V_strdup( key->GetString( "skill", "#TF_MvM_Normal" ) );
+		option.Tour = V_strdup( key->GetString( "tour", "N/A" ) );
+		option.MissionName = V_strdup( key->GetName() );
+		option.BestRank = "-";
+		if ( bHasMapSave )
+		{
+			KeyValues* saveMission = saveMapMVMMissions->FindKey( key->GetName() );
+			if ( saveMission && saveMission->FindKey("BestRank") )
+			{
+				float fPercent = saveMission->GetFloat("BestRank");
+				const char* pletterScore = "F";
+				if ( fPercent >= 1.0 )
+				{
+					pletterScore = "A+";
+				}
+				else if ( fPercent >= 0.9 )
+				{
+					pletterScore = "A";
+				}
+				else if ( fPercent >= 0.8 )
+				{
+					pletterScore = "B";
+				}
+				else if ( fPercent >= 0.7 )
+				{
+					pletterScore = "C";
+				}
+				else if ( fPercent >= 0.6 )
+				{
+					pletterScore = "D";
+				}
+				option.BestRank = V_strdup( pletterScore );
+			}
+		}
+		option.WaveCount = key->GetInt( "waves" );
+
+		possibleMissions.AddToTail( option );
+
+		key = key->GetNextKey();
+	}
+
+	bool bFirstItem = false;
+
+	FOR_EACH_VEC( possibleMissions, a )
+	{
+		MissionOption mode = possibleMissions[a];
+
+		EditablePanel* holder = new EditablePanel(objParent, "MissionHolder");
+		//holder->SetSize(1024, 64);
+		holder->SetAutoResize( PIN_TOPLEFT, Panel::AUTORESIZE_RIGHT, 0, 0, 0, 0 );
+
+		CFmtStr1024 fmtModeDesc(
+			"%s_Desc", mode.Tour
+		);
+		wchar_t wszText[1024] = L"";
+		wchar_t wszNumber1[16] = L"";
+		wchar_t wszFmt[64] = L"%s1 (%s2) | %s3 | Tour: %s4 | Waves: %s5 | Best Rating: %s6";
+		V_swprintf_safe(wszNumber1, L"%i", mode.WaveCount);
+		wchar_t wszRank[ 8 ];
+		g_pVGuiLocalize->ConvertANSIToUnicode( mode.BestRank, wszRank, sizeof( wszRank ) );
+		wchar_t wszMissionName[1024] = L"";
+		wchar_t wszMissionType[1024] = L"";
+		wchar_t wszMissionSkill[1024] = L"";
+		wchar_t wszMissionTour[1024] = L"";
+		if ( g_pVGuiLocalize->FindIndex( mode.Name ) != INVALID_LOCALIZE_STRING_INDEX )
+		{
+			V_swprintf_safe( wszMissionName, L"%ls", g_pVGuiLocalize->Find( mode.Name ) );
+		}
+		else 
+		{
+			g_pVGuiLocalize->ConvertANSIToUnicode( mode.Name, wszMissionName, sizeof( wszMissionName ) );
+		}
+		if ( g_pVGuiLocalize->FindIndex( mode.Type ) != INVALID_LOCALIZE_STRING_INDEX )
+		{
+			V_swprintf_safe( wszMissionType, L"%ls", g_pVGuiLocalize->Find( mode.Type ) );
+		}
+		else 
+		{
+			g_pVGuiLocalize->ConvertANSIToUnicode( mode.Type, wszMissionType, sizeof( wszMissionType ) );
+		}
+		if ( g_pVGuiLocalize->FindIndex( mode.Skill ) != INVALID_LOCALIZE_STRING_INDEX )
+		{
+			V_swprintf_safe( wszMissionSkill, L"%ls", g_pVGuiLocalize->Find( mode.Skill ) );
+		}
+		else 
+		{
+			g_pVGuiLocalize->ConvertANSIToUnicode( mode.Skill, wszMissionSkill, sizeof( wszMissionSkill ) );
+		}
+		if ( g_pVGuiLocalize->FindIndex( mode.Tour ) != INVALID_LOCALIZE_STRING_INDEX )
+		{
+			V_swprintf_safe( wszMissionTour, L"%ls", g_pVGuiLocalize->Find( mode.Tour ) );
+		}
+		else 
+		{
+			g_pVGuiLocalize->ConvertANSIToUnicode( mode.Tour, wszMissionTour, sizeof( wszMissionTour ) );
+		}
+		g_pVGuiLocalize->ConstructString_safe( wszText, wszFmt, 6, 
+			wszMissionName,
+			wszMissionType,
+			wszMissionSkill,
+			wszMissionTour, 
+			wszNumber1,
+			wszRank );
+		CFmtStr1024 fmtModeCommand(
+			"mvm$%s", mode.MissionName
+		);
+		CExButton* mapButton = new CExButton(holder, "ModeButton", wszText, this, fmtModeCommand);
+		//mapButton->SetSize(1024, 64);
+		mapButton->SetAutoResize( PIN_TOPLEFT, Panel::AUTORESIZE_RIGHT, 0, 0, 0, 0 );
+		mapButton->SetZPos(3);
+		mapButton->AddActionSignalTarget(this);
+		mapButton->SetVisible(true);
+		mapButton->PassMouseTicksTo(this, true);
+		mapButton->SetFont(pScheme->GetFont("HudFontSmallBold", true));
+		if (!bFirstItem)
+		{
+			mapButton->SetArmed(true);
+			mapButton->RequestFocus(0);
+			bFirstItem = true;
+		}
+		MissionDesc.InsertOrReplace(V_strdup(fmtModeCommand), V_strdup(fmtModeDesc));
+
+		m_pListPanel->AddItem(NULL, holder);
+	}
+	
+}
+
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFCustomMatchMVMMissionDialog::OnCursorEnteredButton( KeyValues* data )
+{
+	
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFCustomMatchMVMMissionDialog::DestroyControls()
+{
+	
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CTFCustomMatchMVMMissionDialog::Deploy( const char* map, int mode, const char* mapmod, const char* mapoverride )
+{
+	m_iszRequestedMap = V_strdup(map);
+	m_iRequestedMode = mode;
+	if ( mapmod && mapmod[0] )
+	{
+		m_iszRequestedMapMod = V_strdup( mapmod );
+	}
+	else
+	{
+		m_iszRequestedMapMod = NULL;
+	}
+	if ( mapoverride && mapoverride[0] )
+	{
+		m_iszRequestedMapOverride = V_strdup( mapoverride );
+	}
+	else
+	{
+		m_iszRequestedMapOverride = NULL;
+	}
+
+	CreateControls();
+
+	SetVisible(true);
+	MakePopup();
+	MoveToFront();
+	SetKeyBoardInputEnabled(true);
+	SetMouseInputEnabled(true);
+	TFModalStack()->PushModal(this);
+
+	// Center it, keeping requested size
+	int x, y, ww, wt, wide, tall;
+	vgui::surface()->GetWorkspaceBounds(x, y, ww, wt);
+	GetSize(wide, tall);
+	SetPos(x + ((ww - wide) / 2), y + ((wt - tall) / 2));
 }
 
 //-----------------------------------------------------------------------------
@@ -3719,12 +4186,40 @@ void CTFCustomMatchModeDialog::OnCommand(const char* command)
 			bIsMVM = true;
 		}
 
-		if ( g_pTFCustomMatchSettingsDialog.Get() == NULL )
+		if ( bIsMVM )
 		{
-			g_pTFCustomMatchSettingsDialog = vgui::SETUP_PANEL( new CTFCustomMatchSettingsDialog( NULL, bIsMVM ) );
+			if ( g_pTFCustomMatchMVMMissionDialog.Get() == NULL )
+			{
+				g_pTFCustomMatchMVMMissionDialog = vgui::SETUP_PANEL( new CTFCustomMatchMVMMissionDialog( NULL ) );
+			}
+			g_pTFCustomMatchMVMMissionDialog->m_iLastCategory = m_iLastCategory;
+			g_pTFCustomMatchMVMMissionDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride );
 		}
-		g_pTFCustomMatchSettingsDialog->m_iLastCategory = m_iLastCategory;
-		g_pTFCustomMatchSettingsDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride );
+		else 
+		{
+			if ( g_pTFCustomMatchSettingsDialog.Get() == NULL )
+			{
+				g_pTFCustomMatchSettingsDialog = vgui::SETUP_PANEL( new CTFCustomMatchSettingsDialog( NULL, bIsMVM ) );
+			}
+			g_pTFCustomMatchSettingsDialog->m_iLastCategory = m_iLastCategory;
+			g_pTFCustomMatchSettingsDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride, NULL );
+		}
+
+		OnClose();
+		return;
+	}
+	else if ( !V_strnicmp( command, "mvm$", 4 ) )
+	{
+		CUtlStringList outStr;
+		V_SplitString( command, "$", outStr );
+		m_iRequestedMode = 0;
+
+		if ( g_pTFCustomMatchMVMMissionDialog.Get() == NULL )
+		{
+			g_pTFCustomMatchMVMMissionDialog = vgui::SETUP_PANEL( new CTFCustomMatchMVMMissionDialog( NULL ) );
+		}
+		g_pTFCustomMatchMVMMissionDialog->m_iLastCategory = m_iLastCategory;
+		g_pTFCustomMatchMVMMissionDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride );
 
 		OnClose();
 		return;
@@ -3741,12 +4236,24 @@ void CTFCustomMatchModeDialog::OnCommand(const char* command)
 			bIsMVM = true;
 		}
 
-		if ( g_pTFCustomMatchSettingsDialog.Get() == NULL )
+		if ( bIsMVM )
 		{
-			g_pTFCustomMatchSettingsDialog = vgui::SETUP_PANEL( new CTFCustomMatchSettingsDialog( NULL, bIsMVM ) );
+			if ( g_pTFCustomMatchMVMMissionDialog.Get() == NULL )
+			{
+				g_pTFCustomMatchMVMMissionDialog = vgui::SETUP_PANEL( new CTFCustomMatchMVMMissionDialog( NULL ) );
+			}
+			g_pTFCustomMatchMVMMissionDialog->m_iLastCategory = m_iLastCategory;
+			g_pTFCustomMatchMVMMissionDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride );
 		}
-		g_pTFCustomMatchSettingsDialog->m_iLastCategory = m_iLastCategory;
-		g_pTFCustomMatchSettingsDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride );
+		else 
+		{
+			if ( g_pTFCustomMatchSettingsDialog.Get() == NULL )
+			{
+				g_pTFCustomMatchSettingsDialog = vgui::SETUP_PANEL( new CTFCustomMatchSettingsDialog( NULL, bIsMVM ) );
+			}
+			g_pTFCustomMatchSettingsDialog->m_iLastCategory = m_iLastCategory;
+			g_pTFCustomMatchSettingsDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride, NULL );
+		}
 
 		OnClose();
 		return;
@@ -3768,12 +4275,26 @@ void CTFCustomMatchModeDialog::OnCommand(const char* command)
 			m_iszRequestedMapOverride = V_strdup( mod.MapOverride );
 		}
 
-		if ( g_pTFCustomMatchSettingsDialog.Get() == NULL )
+		bool bIsMVM = false; // TODO: handle gamemode override with mvm gamemode
+
+		if ( bIsMVM )
 		{
-			g_pTFCustomMatchSettingsDialog = vgui::SETUP_PANEL( new CTFCustomMatchSettingsDialog( NULL, false ) );
+			if ( g_pTFCustomMatchMVMMissionDialog.Get() == NULL )
+			{
+				g_pTFCustomMatchMVMMissionDialog = vgui::SETUP_PANEL( new CTFCustomMatchMVMMissionDialog( NULL ) );
+			}
+			g_pTFCustomMatchMVMMissionDialog->m_iLastCategory = m_iLastCategory;
+			g_pTFCustomMatchMVMMissionDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride );
 		}
-		g_pTFCustomMatchSettingsDialog->m_iLastCategory = m_iLastCategory;
-		g_pTFCustomMatchSettingsDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride );
+		else 
+		{
+			if ( g_pTFCustomMatchSettingsDialog.Get() == NULL )
+			{
+				g_pTFCustomMatchSettingsDialog = vgui::SETUP_PANEL( new CTFCustomMatchSettingsDialog( NULL, false ) );
+			}
+			g_pTFCustomMatchSettingsDialog->m_iLastCategory = m_iLastCategory;
+			g_pTFCustomMatchSettingsDialog->Deploy( m_iszRequestedMap, m_iRequestedMode, m_iszRequestedMapMod, m_iszRequestedMapOverride, NULL );
+		}
 
 		OnClose();
 		return;
@@ -3907,6 +4428,124 @@ void CTFCustomMatchModeDialog::CreateControls()
 		MapDesc.InsertOrReplace(V_strdup(fmtModeCommand), V_strdup("#GameType_TFSOLO_Default_Desc"));
 
 		m_pListPanel->AddItem(NULL, holder);
+
+		EditablePanel* EXPholder = new EditablePanel(objParent, "ModeHolderEXP");
+		EXPholder->SetSize(256, 256);
+
+		ImagePanel* EXPmapIcon = new ImagePanel(EXPholder, "MapImage");
+		EXPmapIcon->SetSize(256, 256);
+		EXPmapIcon->SetZPos(5);
+		EXPmapIcon->SetShouldScaleImage(true);
+		EXPmapIcon->SetMouseInputEnabled(false);
+		EXPmapIcon->SetKeyBoardInputEnabled(false);
+		EXPmapIcon->SetImage("illustrations/gamemode_operation_gunmettle");
+		ImagePanel* EXPmapIconBG = new ImagePanel(EXPholder, "MapImageBG");
+		EXPmapIconBG->SetImage("illustrations/bg");
+		EXPmapIconBG->SetSize(256, 256);
+		EXPmapIconBG->SetZPos(4);
+		EXPmapIconBG->SetShouldScaleImage(true);
+		EXPmapIconBG->SetMouseInputEnabled(false);
+		EXPmapIconBG->SetKeyBoardInputEnabled(false);
+
+		CExLabel* EXPlabel = new CExLabel(EXPholder, "DescLabel", "#GameType_TFSOLO_Explore");
+		EXPlabel->SetContentAlignment(vgui::Label::a_southwest);
+		EXPlabel->SetTextInset(5, 0);
+		EXPlabel->SetFont(hTextFont);
+		EXPlabel->InvalidateLayout(true, true);
+		EXPlabel->SetFgColor(textColor);
+		EXPlabel->SetZPos(10);
+		EXPlabel->SetSize(256, 256);
+		EXPlabel->SetMouseInputEnabled(false);
+		EXPlabel->SetKeyBoardInputEnabled(false);
+		//EXPlabel->SetWrap(true);
+
+		CExLabel* EXPlabelShadow = new CExLabel(EXPholder, "DescLabelShadow", "#GameType_TFSOLO_Explore");
+		EXPlabelShadow->SetContentAlignment(vgui::Label::a_southwest);
+		EXPlabelShadow->SetTextInset(8, 3);
+		EXPlabelShadow->SetFont(hTextFont);
+		EXPlabelShadow->InvalidateLayout(true, true);
+		EXPlabelShadow->SetFgColor(textShadowColor);
+		EXPlabelShadow->SetZPos(9);
+		EXPlabelShadow->SetSize(256, 256);
+		EXPlabelShadow->SetMouseInputEnabled(false);
+		EXPlabelShadow->SetKeyBoardInputEnabled(false);
+		//EXPlabelShadow->SetWrap(true);
+
+		EXPlabel->SetFgColor(textGreenColor);
+
+		CFmtStr1024 EXPfmtModeCommand(
+			"mode$%u", 1
+		);
+		CExButton* EXPmapButton = new CExButton(EXPholder, "ModeButtonEXP", "", this, EXPfmtModeCommand);
+		EXPmapButton->SetSize(256, 256);
+		EXPmapButton->SetZPos(3);
+		EXPmapButton->AddActionSignalTarget(this);
+		EXPmapButton->SetVisible(true);
+		EXPmapButton->PassMouseTicksTo(this, true);
+		EXPmapButton->SetArmed(true);
+		EXPmapButton->RequestFocus(0);
+		MapDesc.InsertOrReplace(V_strdup(EXPfmtModeCommand), V_strdup("#GameType_TFSOLO_Explore_Desc"));
+
+		m_pListPanel->AddItem(NULL, EXPholder);
+
+		EditablePanel* MVMholder = new EditablePanel(objParent, "ModeHolderMVM");
+		MVMholder->SetSize(256, 256);
+
+		ImagePanel* MVMmapIcon = new ImagePanel(MVMholder, "MapImage");
+		MVMmapIcon->SetSize(256, 256);
+		MVMmapIcon->SetZPos(5);
+		MVMmapIcon->SetShouldScaleImage(true);
+		MVMmapIcon->SetMouseInputEnabled(false);
+		MVMmapIcon->SetKeyBoardInputEnabled(false);
+		MVMmapIcon->SetImage("illustrations/gamemode_mvm");
+		ImagePanel* MVMmapIconBG = new ImagePanel(MVMholder, "MapImageBG");
+		MVMmapIconBG->SetImage("illustrations/bg");
+		MVMmapIconBG->SetSize(256, 256);
+		MVMmapIconBG->SetZPos(4);
+		MVMmapIconBG->SetShouldScaleImage(true);
+		MVMmapIconBG->SetMouseInputEnabled(false);
+		MVMmapIconBG->SetKeyBoardInputEnabled(false);
+
+		CExLabel* MVMlabel = new CExLabel(MVMholder, "DescLabel", "#Gametype_MVM");
+		MVMlabel->SetContentAlignment(vgui::Label::a_southwest);
+		MVMlabel->SetTextInset(5, 0);
+		MVMlabel->SetFont(hTextFont);
+		MVMlabel->InvalidateLayout(true, true);
+		MVMlabel->SetFgColor(textColor);
+		MVMlabel->SetZPos(10);
+		MVMlabel->SetSize(256, 256);
+		MVMlabel->SetMouseInputEnabled(false);
+		MVMlabel->SetKeyBoardInputEnabled(false);
+		//MVMlabel->SetWrap(true);
+
+		CExLabel* MVMlabelShadow = new CExLabel(MVMholder, "DescLabelShadow", "#Gametype_MVM");
+		MVMlabelShadow->SetContentAlignment(vgui::Label::a_southwest);
+		MVMlabelShadow->SetTextInset(8, 3);
+		MVMlabelShadow->SetFont(hTextFont);
+		MVMlabelShadow->InvalidateLayout(true, true);
+		MVMlabelShadow->SetFgColor(textShadowColor);
+		MVMlabelShadow->SetZPos(9);
+		MVMlabelShadow->SetSize(256, 256);
+		MVMlabelShadow->SetMouseInputEnabled(false);
+		MVMlabelShadow->SetKeyBoardInputEnabled(false);
+		//MVMlabelShadow->SetWrap(true);
+
+		MVMlabel->SetFgColor(textGreenColor);
+
+		CFmtStr1024 MVMfmtModeCommand(
+			"mvm$%u", 0
+		);
+		CExButton* MVMmapButton = new CExButton(MVMholder, "ModeButtonMVM", "", this, MVMfmtModeCommand);
+		MVMmapButton->SetSize(256, 256);
+		MVMmapButton->SetZPos(3);
+		MVMmapButton->AddActionSignalTarget(this);
+		MVMmapButton->SetVisible(true);
+		MVMmapButton->PassMouseTicksTo(this, true);
+		MVMmapButton->SetArmed(true);
+		MVMmapButton->RequestFocus(0);
+		MapDesc.InsertOrReplace(V_strdup(MVMfmtModeCommand), V_strdup("#Gametype_MVM_Desc"));
+
+		m_pListPanel->AddItem(NULL, MVMholder);
 		return;
 	}
 

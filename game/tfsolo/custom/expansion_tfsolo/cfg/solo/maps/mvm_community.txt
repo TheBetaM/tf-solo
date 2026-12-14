@@ -1,0 +1,36 @@
+maps_config
+{
+    maps
+    {
+        //mvm_coastrock
+		//{
+		//	mvm
+        //  {
+        //  }
+		//}
+		//mvm_sequoia
+		//{
+		//    mvm
+        //    {
+        //        Sequoia1
+        //        {
+        //            file "mvm_sequoia_rc8"
+        //            name "Sequoia"
+        //            type "#TF_MVM_Challenge_Invasion"
+        //            skill "#TF_MvM_Normal"
+        //            tour "N/A"
+        //            waves 5
+        //        }
+        //        Sequoia2
+        //        {
+        //            file "mvm_sequoia_rc8_adv_timber_takedown"
+        //            name "Timber Takedown"
+        //            type "#TF_MVM_Challenge_Invasion"
+        //            skill "#TF_MvM_Advanced"
+        //            tour "N/A"
+        //            waves 7
+        //        }
+        //    }
+		//}
+    }
+}

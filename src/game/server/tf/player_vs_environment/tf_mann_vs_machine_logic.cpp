@@ -14,6 +14,7 @@
 #include "tf_objective_resource.h"
 
 ConVar tf_mvm_popfile_requested("tf_mvm_popfile_requested", "", FCVAR_REPLICATED, "Request a specific default popfile to be loaded first.");
+ConVar tf_mvm_popfile_mission("tf_mvm_popfile_mission", "", FCVAR_REPLICATED, "Mission name.");
 
 CHandle<CMannVsMachineLogic> g_hMannVsMachineLogic;
 
@@ -192,5 +193,7 @@ void CMannVsMachineLogic::InitPopulationManager( void )
 	{
 		m_populationManager = (CPopulationManager *)CreateEntityByName( "info_populator" );
 		m_populationManager->SetPopulationFilename( szFileName );
+		ConVarRef tf_mvm_active_popfile( "tf_mvm_active_popfile" );
+		tf_mvm_active_popfile.SetValue( szFileName );
 	}
 }

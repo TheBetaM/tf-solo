@@ -807,7 +807,7 @@ maps_config
 		}
 		mvm_bigrock
 		{
-			name "Bigrock"
+			name "BigRock"
 			modename "#Gametype_MVM"
 			thumbArt "maps/menu_thumb_mvm_bigrock"
 			photosArt "maps/menu_photos_mvm_bigrock"

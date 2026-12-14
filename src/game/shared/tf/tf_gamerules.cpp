@@ -931,6 +931,7 @@ ConVar tf_mvm_buybacks_per_wave( "tf_mvm_buybacks_per_wave", "3", FCVAR_REPLICAT
 ConVar tf_mvm_invert_enabled( "tf_mvm_invert_enabled", "0", FCVAR_REPLICATED, "Allow players to invert upgrades." );
 ConVar tf_mvm_invert_factor( "tf_mvm_invert_factor", "1.0", FCVAR_REPLICATED, "How much of the original cost do inverted upgrades offer." );
 ConVar tf_mvm_allow_refunds( "tf_mvm_allow_refunds", "0", FCVAR_CHEAT | FCVAR_REPLICATED, "Allow players to refund upgrades after the first wave." );
+ConVar tf_mvm_active_popfile( "tf_mvm_active_popfile", "", FCVAR_REPLICATED, "Active popfile (read-only)." );
 
 #ifdef GAME_DLL
 enum { kMVM_CurrencyPackMinSize = 1, };
@@ -1060,6 +1061,7 @@ CON_COMMAND_F_COMPLETION( tf_mvm_popfile, "Change to a target popfile for MvM", 
 	{
 		g_pPopulationManager->SetPopulationFilename( fullPath );
 		g_pPopulationManager->ResetMap();
+		tf_mvm_active_popfile.SetValue( fullPath );
 		return;
 	}
 

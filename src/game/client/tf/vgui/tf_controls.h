@@ -263,13 +263,14 @@ public:
 	virtual void	ApplySchemeSettings(vgui::IScheme* pScheme);
 	virtual void	ApplySettings(KeyValues* pResourceData);
 
-	void	Deploy( const char* map, int mode, const char* mapmod, const char* mapoverride );
+	void	Deploy( const char* map, int mode, const char* mapmod, const char* mapoverride, const char* nvnmission );
 
 	const char* m_iszRequestedMap;
 	int m_iRequestedMode;
 	int m_iLastCategory;
 	const char* m_iszRequestedMapMod;
 	const char* m_iszRequestedMapOverride;
+	const char* m_iszRequestedMapMVMMission;
 
 private:
 
@@ -289,6 +290,69 @@ private:
 	vgui::PanelListPanel* m_pListPanel;
 	CTFTextToolTip* m_pToolTip;
 	vgui::EditablePanel* m_pToolTipEmbeddedPanel;
+
+	CPanelAnimationVarAliasType(int, m_iControlW, "control_w", "0", "proportional_int");
+	CPanelAnimationVarAliasType(int, m_iControlH, "control_h", "0", "proportional_int");
+	CPanelAnimationVarAliasType(int, m_iSliderW, "slider_w", "0", "proportional_int");
+	CPanelAnimationVarAliasType(int, m_iSliderH, "slider_h", "0", "proportional_int");
+};
+
+//-----------------------------------------------------------------------------
+// Purpose: Custom match MVM mission select
+//-----------------------------------------------------------------------------
+class CTFCustomMatchMVMMissionDialog : public vgui::EditablePanel
+{
+	DECLARE_CLASS_SIMPLE(CTFCustomMatchMVMMissionDialog, vgui::EditablePanel);
+
+public:
+	CTFCustomMatchMVMMissionDialog(vgui::Panel* parent);
+	~CTFCustomMatchMVMMissionDialog();
+
+	virtual void	ApplySchemeSettings(vgui::IScheme* pScheme);
+	virtual void	ApplySettings(KeyValues* pResourceData);
+
+	void	Deploy( const char* map, int mode, const char* mapmod, const char* mapoverride );
+
+	const char* m_iszRequestedMap;
+	int m_iRequestedMode;
+	int m_iLastCategory;
+	const char* m_iszRequestedMapMod;
+	const char* m_iszRequestedMapOverride;
+	vgui::Panel* m_SelectedModePanel;
+
+private:
+
+	void CreateControls();
+	void DestroyControls();
+
+	virtual void OnCommand(const char* command);
+	virtual void OnClose();
+	virtual void OnKeyCodeTyped(vgui::KeyCode code);
+	virtual void OnKeyCodePressed(vgui::KeyCode code);
+
+private:
+	vgui::PanelListPanel* m_pListPanel;
+	CTFTextToolTip* m_pToolTip;
+	vgui::EditablePanel* m_pToolTipEmbeddedPanel;
+	CExLabel* m_TitleLabel;
+	CExLabel* m_DescLabel;
+
+	struct MissionOption
+	{
+		const char* File;
+		const char* Name;
+		const char* Type;
+		const char* Skill;
+		const char* Tour;
+		const char* BestRank;
+		const char* MissionName;
+		int WaveCount;
+	};
+
+	MESSAGE_FUNC_PARAMS(OnCursorEnteredButton, "CursorEntered", data);
+
+	CUtlVector<MissionOption> MapMissions;
+	CUtlMap<const char*, const char*> MissionDesc;
 
 	CPanelAnimationVarAliasType(int, m_iControlW, "control_w", "0", "proportional_int");
 	CPanelAnimationVarAliasType(int, m_iControlH, "control_h", "0", "proportional_int");
