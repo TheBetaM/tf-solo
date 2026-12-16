@@ -197,7 +197,7 @@ class CTankSpawner : public IPopulationSpawner
 public:
 	CTankSpawner( IPopulator *populator );
 
-	virtual string_t GetClassIcon( int nSpawnNum = -1 );
+	virtual string_t GetClassIcon( int nSpawnNum = -1 ) { return MAKE_STRING( "tank" ); }
 	virtual int GetHealth( int nSpawnNum = -1  ){ return m_health; }
 
 	virtual bool Parse( KeyValues *data );
@@ -220,7 +220,6 @@ public:
 	int m_skin;
 	EventInfo *m_onKilledOutput;
 	EventInfo *m_onBombDroppedOutput;
-	string_t m_iszClassIcon;
 };
 
 //-----------------------------------------------------------------------

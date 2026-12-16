@@ -226,7 +226,6 @@ void CCurrencyPack::ComeToRest( void )
 			if ( IsPointInBox( GetCollideable()->GetCollisionOrigin(), vecMins, vecMaxs ) )
 			{
 				ForceCollect();
-				return;
 			}
 		}
 	}

@@ -168,6 +168,7 @@ BEGIN_SIMPLE_DATADESC( CPlayerLocalData )
 	DEFINE_FIELD( m_bAllowAutoMovement, FIELD_BOOLEAN ),
 	DEFINE_FIELD( m_flLockViewOffsetX, FIELD_FLOAT ),
 	DEFINE_FIELD( m_flLockViewOffsetY, FIELD_FLOAT ),
+	DEFINE_AUTO_ARRAY( m_szScriptOverlayMaterial, FIELD_CHARACTER ),
 	DEFINE_EMBEDDED( m_skybox3d ),
 	DEFINE_EMBEDDED( m_PlayerFog ),
 	DEFINE_EMBEDDED( m_fog ),

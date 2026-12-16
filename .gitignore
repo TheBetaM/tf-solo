@@ -515,5 +515,8 @@ game/tfgreatesthits*.exe
 .ninja_log
 compile_commands.json
 mod_hl2mp_linux64
+mod_hl2mp_linux64.dbg
 mod_tf_linux64
+mod_tf_linux64.dbg
 tfsolo_linux64
+tfsolo_linux64.dbg
