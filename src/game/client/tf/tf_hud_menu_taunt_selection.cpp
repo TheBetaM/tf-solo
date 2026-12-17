@@ -326,7 +326,7 @@ void CHudMenuTauntSelection::UpdateItemModelPanels()
 
 		CItemModelPanel *pItemModelPanel = m_pItemModelPanels[i];
 
-		CEconItemView *pOwnedItemInSlot = pPlayer->Inventory()->GetItemInLoadout( iClass, iTauntSlot, pszSubClass );
+		CEconItemView *pOwnedItemInSlot = TFInventoryManager()->GetLocalTFInventory()->GetItemInLoadout( iClass, iTauntSlot, pszSubClass );
 		pItemModelPanel->SetItem( pOwnedItemInSlot );
 		pItemModelPanel->SetNoItemText( "#Hud_Menu_Taunt_NoItem" );
 
@@ -452,7 +452,7 @@ static void OpenTauntSelectionUI()
 		pszSubClass = pPlayer->m_Shared.GetSubClass();
 	}
 	bool bHasAnyTauntEquipped = false;
-	CTFPlayerInventory *pInv = pPlayer->Inventory();
+	CTFPlayerInventory *pInv = TFInventoryManager()->GetLocalTFInventory();
 	if ( pInv )
 	{
 		for ( int iTauntSlot = LOADOUT_POSITION_TAUNT; iTauntSlot <= LOADOUT_POSITION_TAUNT8; ++iTauntSlot )

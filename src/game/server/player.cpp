@@ -9683,6 +9683,14 @@ void CBasePlayer::AdjustDrownDmg( int nAmount )
 //-----------------------------------------------------------------------------
 bool CBasePlayer::GetSteamID( CSteamID *pID )
 {
+#ifdef TF_DLL
+	if ( gpGlobals->maxClients == 1 && entindex() == 1 && steamapicontext && steamapicontext->SteamUser() )
+	{
+		*pID = steamapicontext->SteamUser()->GetSteamID();
+		return true;
+	}
+#endif
+
 	const CSteamID *pClientID = engine->GetClientSteamID( edict() );
 	if ( pClientID )
 	{

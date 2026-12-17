@@ -3514,7 +3514,7 @@ void CTFPlayer::UpdateInventory( bool bInit )
 
 	if ( bInit || !m_Inventory.GetSOC() )
 	{
-		if ( steamgameserverapicontext->SteamGameServer() )
+		if ( steamgameserverapicontext->SteamGameServer() || gpGlobals->maxClients == 1 )
 		{
 			CSteamID steamIDForPlayer;
 			if ( GetSteamID( &steamIDForPlayer ) )

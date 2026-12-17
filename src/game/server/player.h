@@ -1133,7 +1133,9 @@ private:
 	// Clients try to run on their own realtime clock, this is this client's clock
 	CNetworkVar( int, m_nTickBase );
 
+public:
 	bool					m_bGamePaused;
+private:
 	float					m_fLastPlayerTalkTime;
 	float					m_flPlayerTalkAvailableMessagesTier1;
 	float					m_flPlayerTalkAvailableMessagesTier2;

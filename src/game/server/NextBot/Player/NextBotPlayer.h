@@ -634,6 +634,7 @@ inline void NextBotPlayer< PlayerType >::PhysicsSimulate( void )
 	if ( engine->IsPaused() )
 	{
 		// We're paused - don't add new commands
+		PlayerType::SetPlayerGamePaused( true );
 		PlayerType::PhysicsSimulate();
 		return;
 	}

@@ -795,6 +795,7 @@ public:
 
 	bool				IsViewingCYOAPDA( void ) const { return m_bViewingCYOAPDA; }
 	bool				IsRegenerating( void ) const { return m_bRegenerating; }
+	void 				SetPlayerGamePaused( bool bPaused ) { m_bGamePaused = bPaused; }
 
 	HSCRIPT				ScriptGetActiveWeapon( void ) { return ToHScript( GetActiveTFWeapon() ); }
 

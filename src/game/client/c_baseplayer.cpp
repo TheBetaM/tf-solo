@@ -2904,6 +2904,14 @@ void C_BasePlayer::UpdateFogBlend( void )
 //-----------------------------------------------------------------------------
 bool C_BasePlayer::GetSteamID( CSteamID *pID )
 {
+#ifdef TF_CLIENT_DLL
+	if ( gpGlobals->maxClients == 1 && IsLocalPlayer() && steamapicontext && steamapicontext->SteamUser() )
+	{
+		*pID = steamapicontext->SteamUser()->GetSteamID();
+		return true;
+	}
+#endif
+
 	// try to make this a little more efficient
 
 	player_info_t pi;
