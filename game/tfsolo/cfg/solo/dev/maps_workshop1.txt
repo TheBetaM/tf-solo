@@ -5377,18 +5377,6 @@ maps_config
 				theme_jungle 1
 			}
 		}
-		workshop_966206986
-		{
-			name "Dockyard"
-			modename "#Gametype_MVM"
-			tags
-			{
-				mvm 1
-				flag_count 1
-				cp_count 1
-				theme_industrial 1
-			}
-		}
 		workshop_1084992001
 		{
 			name "Intersection"
@@ -8769,6 +8757,7 @@ maps_config
 				ctf 1
 				flag_count 1
 				flag_invade 1
+				flag_neutral 1
 				symm 1
 				theme_industrial 1
 			}

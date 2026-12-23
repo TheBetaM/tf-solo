@@ -2575,6 +2575,18 @@ maps_config
 		//		theme_forest 1
 		//	}
 		//}
+		//mvm_dockyard
+		//{
+		//	name "Dockyard"
+		//	modename "#Gametype_MVM"
+		//	tags
+		//	{
+		//		mvm 1
+		//		flag_count 1
+		//		cp_count 1
+		//		theme_industrial 1
+		//	}
+		//}
 		
 	}
 }
